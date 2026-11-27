@@ -54,5 +54,5 @@ Phase 1 **没有调用**以下接口，只参考 Phase 0 已核验的官方文�
 
 - 后端 30 passed（`backend/tests/`）。
 - 前端 11 passed（`app/src/**/*.test.*`）。
-- 构建：index 0.78 kB / CSS 31.18 kB / JS 275.31 kB（gzip 85.04 kB）。
-- E2E：`evidence/phase1/screenshots/ui-run.json`，console_errors=[]，run=queued，connector_calls=0。
+- 构建：index 0.78 kB / CSS 26.71 kB / JS 269.17 kB（gzip 82.75 kB）。
+- E2E：`evidence/phase1/screenshots/ui-run.json`，console_errors=[]，run=queued，connector_calls=0；桌面 1440/1440、移动 390/390 无横向溢出。

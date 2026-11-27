@@ -40,7 +40,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test-all.ps1
 
 - 后端：`cd backend; .\.venv\Scripts\python -m pytest -q` → **30 passed**
 - 前端：`cd app; pnpm test` → **11 passed**
-- 构建：`cd app; pnpm build` → index 0.78 kB / CSS 31.18 kB / JS 275.31 kB（gzip 85.04 kB）
+- 构建：`cd app; pnpm build` → index 0.78 kB / CSS 26.71 kB / JS 269.17 kB（gzip 82.75 kB）
 
 ## 目录
 
@@ -87,7 +87,7 @@ ResearchFlow/
 
 ## 演示与证据
 
-- 演示计划：`http://127.0.0.1:8788/#/plans/pln_4ed1b39105954297`（已确认 revision 1；运行 `run_815daf7c163540f1` 状态 `queued`）。
+- 演示计划：`http://127.0.0.1:8788/#/plans/pln_5b08bd292a9d4d35`（已确认 revision 1；运行 `run_420362872c194639` 状态 `queued`）。
 - 截图：`evidence/phase1/screenshots/`（01–08，桌面 + 移动端）。
 - 机器可读事实：`evidence/phase1/screenshots/ui-run.json`（0 console error、0 连接器调用）。
 - 哈希清单：`evidence/phase1/MANIFEST.json`（截图、构建产物、数据库、文档的 SHA-256）。

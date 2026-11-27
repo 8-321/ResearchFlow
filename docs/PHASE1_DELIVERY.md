@@ -113,13 +113,13 @@ cd D:\科研\ResearchFlow\backend
 ### 5.3 构建
 
 命令：`cd app; pnpm build`  
-结果：`tsc --noEmit && vite build` 通过；41 modules transformed。
+结果：`tsc --noEmit && vite build` 通过；39 modules transformed。
 
 | 产物 | 大小 | gzip |
 |---|---:|---:|
 | `dist/index.html` | 0.78 kB | 0.53 kB |
-| `dist/assets/index-*.css` | 31.18 kB | 6.84 kB |
-| `dist/assets/index-*.js` | 275.31 kB | 85.04 kB |
+| `dist/assets/index-*.css` | 26.71 kB | 5.97 kB |
+| `dist/assets/index-*.js` | 269.17 kB | 82.75 kB |
 
 ---
 
@@ -132,7 +132,7 @@ cd D:\科研\ResearchFlow\backend
 |---|---|
 | `01-new-plan.png` | 空表单，右侧实时摘要，明确“未填写=不限” |
 | `02-new-plan-filled.png` | 填入自然语言 + 主题 + 对象 + 综述 + 近5年 + 英文 |
-| `03-plan-preview.png` | 计划预览：研究问题、条件/假设、概念组、各来源检索式、覆盖缺口、授权范围 |
+| `03-plan-preview.png` | 计划预览：顶部 5 项摘要 + 术语；条件、检索式、来源、纳入/排除、覆盖缺口、授权范围均折叠 |
 | `04-confirm-dialog.png` | 二次确认弹窗，必须勾选才可确认 |
 | `05-confirmed-run.png` | 已确认 + queued 运行记录 + 0 连接器调用 |
 | `06-mobile-new-plan.png` | 390px 移动端新建页 |
@@ -141,15 +141,16 @@ cd D:\科研\ResearchFlow\backend
 
 最终一次运行事实（`ui-run.json`）：
 
-- `plan_id = pln_4ed1b39105954297`
+- `plan_id = pln_5b08bd292a9d4d35`
 - `status = confirmed`，`revision = 1`
-- `run_id = run_815daf7c163540f1`，`status = queued`
+- `run_id = run_420362872c194639`，`status = queued`
 - `connector_calls = 0`，`execution_mode = disabled_in_phase1`
 - `console_errors = []`
-- 8 张截图，共 5,814,108 字节
-- 哈希清单：`evidence/phase1/MANIFEST.json`（8 张截图 + ui-run.json + 构建产物 + 数据库 + 13 份文档的 SHA-256）
+- 8 张截图，共 1,961,304 字节
+- 横向溢出检查：桌面 1440/1440、移动 390/390（scrollWidth/clientWidth）
+- 哈希清单：`evidence/phase1/MANIFEST.json`（8 张截图 + ui-run.json + 构建产物 + 数据库 + 14 份文档的 SHA-256）
 
-移动端本轮修复：390px 下品牌名曾被 “PHASE 1 · 骨架” 徽章覆盖、导航被边框裁切。已改为移动端显示 `P1 · 骨架` / `API 正常` 短标签，并在 ≤344px 时纵向堆叠；重新构建、重新截图后无重叠、无裁切、无横向滚动。
+2026-11-27 UI 精简：新建页压成“需求 / 条件 / 更多条件”三段；预览页只保留 5 项摘要和术语，其余进入可展开项；确认弹窗折叠查询式与授权范围。移动端隐藏重复导航与重复确认按钮，底部固定条只保留一个主操作。重新构建和截图后，桌面与 390px 均无横向滚动。
 
 ---
 

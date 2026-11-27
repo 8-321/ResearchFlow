@@ -10,6 +10,10 @@ interface ConfirmDialogProps {
   onConfirm: () => void;
 }
 
+function labels(values: string[], options: readonly { value: string; label: string }[]): string {
+  return values.map((value) => options.find((option) => option.value === value)?.label ?? value).join("、");
+}
+
 export function ConfirmDialog({ plan, busy, error, onClose, onConfirm }: ConfirmDialogProps) {
   const [ack, setAck] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -27,8 +31,6 @@ export function ConfirmDialog({ plan, busy, error, onClose, onConfirm }: Confirm
   const date = plan.scope.date_range ?? {};
   const types = plan.scope.publication_types?.selected ?? [];
   const languages = plan.scope.languages?.selected ?? [];
-  const typeText = types.map((value: string) => LITERATURE_OPTIONS.find((option) => option.value === value)?.label ?? value).join("、") || "全部类型";
-  const languageText = languages.map((value: string) => LANGUAGE_OPTIONS.find((option) => option.value === value)?.label ?? value).join("、") || "不限";
 
   return (
     <div className="dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !busy) onClose(); }}>
@@ -42,41 +44,22 @@ export function ConfirmDialog({ plan, busy, error, onClose, onConfirm }: Confirm
         data-testid="confirm-dialog"
       >
         <header className="dialog-head">
-          <span className="eyebrow">Final confirmation</span>
-          <h2 id="confirm-title">确认检索计划与授权范围</h2>
-          <p className="dialog-sub">这是第二次确认。确认后只会授权“元数据检索”，不会启动下载或写入。</p>
+          <h2 id="confirm-title">确认检索计划</h2>
+          <p className="dialog-sub">确认后只执行元数据检索，不下载、不写入。</p>
         </header>
 
         <div className="dialog-scroll">
           <div className="confirm-grid">
-            <div>
-              <span className="confirm-label">数据来源</span>
-              <strong data-testid="confirm-providers">{enabledProviders.length ? enabledProviders.join("、") : "未选择来源"}</strong>
-            </div>
-            <div>
-              <span className="confirm-label">时间范围</span>
-              <strong>{date.display ?? "不限时间"}</strong>
-            </div>
-            <div>
-              <span className="confirm-label">文献类型</span>
-              <strong>{typeText}</strong>
-            </div>
-            <div>
-              <span className="confirm-label">语言</span>
-              <strong>{languageText}</strong>
-            </div>
-            <div>
-              <span className="confirm-label">排除条件</span>
-              <strong>{plan.exclusion_criteria.length ? plan.exclusion_criteria.join("、") : "无"}</strong>
-            </div>
-            <div>
-              <span className="confirm-label">计划版本</span>
-              <strong>revision {plan.plan_revision}</strong>
-            </div>
+            <div><span className="confirm-label">来源</span><strong data-testid="confirm-providers">{enabledProviders.length ? enabledProviders.join("、") : "未选择"}</strong></div>
+            <div><span className="confirm-label">时间</span><strong>{date.display ?? "不限"}</strong></div>
+            <div><span className="confirm-label">类型</span><strong>{labels(types, LITERATURE_OPTIONS) || "全部类型"}</strong></div>
+            <div><span className="confirm-label">语言</span><strong>{labels(languages, LANGUAGE_OPTIONS) || "不限"}</strong></div>
+            <div><span className="confirm-label">排除</span><strong>{plan.exclusion_criteria.length ? plan.exclusion_criteria.join("、") : "无"}</strong></div>
+            <div><span className="confirm-label">版本</span><strong>rev {plan.plan_revision}</strong></div>
           </div>
 
-          <div className="confirm-block">
-            <h3>实际查询式（按来源分别生成）</h3>
+          <details className="dialog-details">
+            <summary>查看 {plan.query_previews.length} 条查询式</summary>
             <ul className="confirm-queries">
               {plan.query_previews.map((preview) => (
                 <li key={preview.provider}>
@@ -85,20 +68,15 @@ export function ConfirmDialog({ plan, busy, error, onClose, onConfirm }: Confirm
                 </li>
               ))}
             </ul>
-          </div>
+          </details>
 
-          <div className="authorization-box">
-            <h3>本次确认授权什么</h3>
-            <ul className="auth-grant">
-              {plan.authorization.grants.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-            <h3>不授权什么</h3>
-            <ul className="auth-deny">
-              {plan.authorization.does_not_grant.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-            <p className="auth-note">{plan.authorization.scope_note}</p>
+          <details className="dialog-details">
+            <summary>查看授权范围</summary>
+            <p className="auth-summary">{plan.authorization.scope_note}</p>
+            <ul className="auth-grant">{plan.authorization.grants.map((item) => <li key={item}>允许：{item}</li>)}</ul>
+            <ul className="auth-deny">{plan.authorization.does_not_grant.map((item) => <li key={item}>不授权：{item}</li>)}</ul>
             <p className="auth-phase">{plan.authorization.phase1_note}</p>
-          </div>
+          </details>
 
           <label className="ack-row">
             <input

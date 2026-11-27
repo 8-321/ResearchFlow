@@ -1,85 +1,103 @@
 {
-  "generated_at": "2026-11-27T07:32:59.611Z",
+  "generated_at": "2026-11-27T08:14:27.861Z",
   "phase": "1",
-  "plan_id": "pln_4ed1b39105954297",
-  "run_id": "run_815daf7c163540f1",
+  "plan_id": "pln_5b08bd292a9d4d35",
+  "run_id": "run_420362872c194639",
   "run_status": "queued",
   "connector_calls": 0,
   "console_errors": [],
+  "overflow": {
+    "desktopNew": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "desktopPreview": {
+      "scrollWidth": 1440,
+      "clientWidth": 1440
+    },
+    "mobileNew": {
+      "scrollWidth": 390,
+      "clientWidth": 390
+    },
+    "mobilePreview": {
+      "scrollWidth": 390,
+      "clientWidth": 390
+    }
+  },
   "screenshots": [
     {
       "path": "evidence/phase1/screenshots/01-new-plan.png",
-      "bytes": 514201,
-      "sha256": "185180A478F9FD80B0B68DD27E3B0DF23D5D096F70A2B630FCD94D72D61549D4"
+      "bytes": 206211,
+      "sha256": "8115E4C16063B676F956F3B1479FB6E5CCDA3DFA60944BC8A98C16FC05A7807E"
     },
     {
       "path": "evidence/phase1/screenshots/02-new-plan-filled.png",
-      "bytes": 526195,
-      "sha256": "7764C1D73766D2AC51086CBD386FF1058AB13C610FF14092A1A468C548438E25"
+      "bytes": 215634,
+      "sha256": "364B0E843BDD42DD8C60E8DFFA81DFFC24E4D3781A60872D6A59547B940C7C5E"
     },
     {
       "path": "evidence/phase1/screenshots/03-plan-preview.png",
-      "bytes": 736447,
-      "sha256": "F99051A6EDAC0EC3DF07B8229A8F759C20C2B8E688B6EDEF228273760C572733"
+      "bytes": 156816,
+      "sha256": "6FBEBFCB7F8B748351FF93D3667349301B71EB37050724AFA3289D95F70F8159"
     },
     {
       "path": "evidence/phase1/screenshots/04-confirm-dialog.png",
-      "bytes": 319061,
-      "sha256": "CE51C190B9D3E5D3CCF8150FBAA73057DE39CA45BE14BED2523F31E9C6C7DC97"
+      "bytes": 176087,
+      "sha256": "FDC1C471D735F7E4A9F28850330B227335CC42D334F7F0F0C3CF7FED4EBC163E"
     },
     {
       "path": "evidence/phase1/screenshots/05-confirmed-run.png",
-      "bytes": 759029,
-      "sha256": "CDD093BCF967EC436B7D8427DDE2C5F877D248D5B86146C98C7569C7423828EB"
+      "bytes": 161670,
+      "sha256": "47DB23D838FEED753155C76FCEC8DBC03B2AA8CC620CC5A564F95BE88C3D0E91"
     },
     {
       "path": "evidence/phase1/screenshots/06-mobile-new-plan.png",
-      "bytes": 1090879,
-      "sha256": "14AA0916FC10AFB0587CB7B305063C7F4E2B3B6F4270EAEA46142DCFD2123635"
+      "bytes": 451629,
+      "sha256": "015FA158BAB9D8B67003BB4F7D6504B18342007587C65F40948AB08322DF3DC1"
     },
     {
       "path": "evidence/phase1/screenshots/07-mobile-preview.png",
-      "bytes": 1623504,
-      "sha256": "3868529BD66555F1BEBFCC2776D69A5B0BFB5008EBD4173662B4E6C56C5C8EAC"
+      "bytes": 344823,
+      "sha256": "FA9DCD7472888B5F8D142107BDDCB9E7A65ADC76D076CC4DABC8B01056B18032"
     },
     {
       "path": "evidence/phase1/screenshots/08-mobile-preview-viewport.png",
-      "bytes": 244792,
-      "sha256": "32E1378BA4D24842AF31F5629D943D5D20083AFAD05B4D01A91A593A2544C892"
+      "bytes": 248434,
+      "sha256": "30D76AC596C3AC3F4167F8E910ED97E298EB94D87E37F8AEA69BCF94785C3359"
     },
     {
       "path": "evidence/phase1/screenshots/ui-run.json",
-      "bytes": 1654,
-      "sha256": "C4659508362D9F44D6A2621F64024B50EA2412DDE0062C8B5640879982915A08"
+      "bytes": 1996,
+      "sha256": "EF39BE4605A4DD49095D0A5315F5E11111DF33FABE7EE772028872D76A415614"
     }
   ],
   "dist": [
     {
+      "path": "app/dist/assets/index-BBjISwBh.js",
+      "bytes": 269174,
+      "sha256": "FA3C7E589403AD957D487B238344481A56FFC9AC03042688F452F372A3AC9117"
+    },
+    {
+      "path": "app/dist/assets/index-DJ-fm0RX.css",
+      "bytes": 26712,
+      "sha256": "3C19029343AA56A266E74221EBD24400F5F68326881492C91D6CE68C76FCC8A2"
+    },
+    {
       "path": "app/dist/index.html",
       "bytes": 776,
-      "sha256": "0CA64275FBD197C1093BCD3A1A07F85BF16305BB96F5F8EC8A74A76016A6731B"
-    },
-    {
-      "path": "app/dist/assets/index-DlzYyjxU.js",
-      "bytes": 275312,
-      "sha256": "E1282B7FEDBA079CC867A28BAC15DE1E2FE8BF447C3EAF580FB33BDEC050F5F0"
-    },
-    {
-      "path": "app/dist/assets/index-PBJbDvhT.css",
-      "bytes": 31182,
-      "sha256": "2BFF1961868391DA1D3776776C4571CF73346AFA30FF216449A05439F2F675D0"
+      "sha256": "9A30A42714897829FA5E68198081304B9AF378C159555BB02E0C97C318F6A470"
     }
   ],
   "database": {
     "path": "data/researchflow.sqlite",
-    "bytes": 114688,
-    "sha256": "E1ACC7D475F9EB40B83AC794F5D1C3BF25E29A0668CA6948409950E63B0C4412"
+    "bytes": 163840,
+    "sha256": "2CEF1C9B628472DDC6986EF7DBAFC72548D2B96C324504792A58899D124179EC"
   },
   "docs": [
     {
       "path": "README.md",
       "bytes": 5450,
-      "sha256": "D6FF38D0DC7CD54C317FF145793F12201091D7C84EE982E46675775CAD1A2BF2"
+      "sha256": "2918DC8FFEEBC787B9AB9B0CE6AB0E20387D4CFC09BBBDCD0C750D59D21F723F"
     },
     {
       "path": "docs/API_SPEC.md",
@@ -93,8 +111,8 @@
     },
     {
       "path": "docs/CHANGELOG.md",
-      "bytes": 2221,
-      "sha256": "94FD0A2644B9513C8131057460F29AD937AD1CD3514F42E5057600F5BDA3789D"
+      "bytes": 2810,
+      "sha256": "D7D68780521242B4A0D9BCD6ED31CEFA857ADF1E0B755B7EEC6553BE1117DC57"
     },
     {
       "path": "docs/DATABASE_SCHEMA.md",
@@ -113,8 +131,8 @@
     },
     {
       "path": "docs/PHASE1_DELIVERY.md",
-      "bytes": 10605,
-      "sha256": "6FA0BDA26DDE9B50892DFCECBF86FFDB3EF6E4239BC32B031851746148E1E398"
+      "bytes": 10781,
+      "sha256": "2A8B81F8DAF467498DBD53EC40D1ACC57F5A7BCA4DAB3CD6CDF49A4633267BC7"
     },
     {
       "path": "docs/PRD.md",
@@ -128,13 +146,13 @@
     },
     {
       "path": "docs/TECHNICAL_EVIDENCE.md",
-      "bytes": 2925,
-      "sha256": "5CC3F0631345248A0AEF2812DA0A1A03E2B7DB3C3238216BFEADF0660FC8A2F2"
+      "bytes": 2977,
+      "sha256": "538E242E8C21F923994E3B788B406AA5A7E0EAC8C44B854C5123EDE7C40ECA8E"
     },
     {
       "path": "docs/TECHNICAL_SPEC.md",
-      "bytes": 8180,
-      "sha256": "7D6C0222635402BAC9797E71A4D24631DB6F0934C218121B7EA43FDA398C1299"
+      "bytes": 8122,
+      "sha256": "F891E942C29A7452C4B581FB76A515187C1A405508A96906E9B86067A4D6942A"
     },
     {
       "path": "docs/TEST_PLAN.md",

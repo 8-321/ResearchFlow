@@ -45,29 +45,16 @@ export default function App() {
       <header className="topbar">
         <div className="brand">
           <span className="brand-mark" aria-hidden="true">RF</span>
-          <div className="brand-text">
-            <strong>ResearchFlow</strong>
-            <span>检索计划工作台</span>
-          </div>
+          <strong>ResearchFlow</strong>
         </div>
         <nav className="topbar-nav" aria-label="主导航">
           <button type="button" className={route.name === "new" ? "nav-link is-active" : "nav-link"} onClick={goNew}>新建检索</button>
-          <span className="nav-static">计划预览</span>
-          <span className="nav-static is-disabled" title="Phase 2 起接入">结果与导出</span>
         </nav>
         <div className="topbar-meta">
-          <span className="phase-badge">
-            <span className="label-long">Phase 1 · 骨架</span>
-            <span className="label-short">P1 · 骨架</span>
-          </span>
+          <span className="phase-badge">Phase 1</span>
           <span className={"api-status " + (health ? "is-ok" : "is-down")} title={health ? "API 正常 · 连接器关闭" : "API 未连接"}>
             <span className="api-dot" aria-hidden="true" />
-            {health ? (
-              <>
-                <span className="label-long">API 正常 · 连接器关闭</span>
-                <span className="label-short">API 正常</span>
-              </>
-            ) : "API 未连接"}
+            {health ? "API 正常" : "API 未连接"}
           </span>
         </div>
       </header>
@@ -76,8 +63,7 @@ export default function App() {
 
       {templateError ? (
         <div className="banner banner-warn global-banner">
-          <strong>模板接口未响应。</strong>
-          <span>表单仍可使用；请确认后端已启动在 127.0.0.1:8788。</span>
+          <span>模板接口未响应；后端需运行在 127.0.0.1:8788。</span>
         </div>
       ) : null}
 
@@ -90,8 +76,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <span>ResearchFlow · 本地单用户 · 仅监听 127.0.0.1</span>
-        <span>Phase 1 不检索、不下载、不写 Zotero；所有高影响操作需单独授权。</span>
+        <span>ResearchFlow · 本地单用户 · Phase 1 不检索、不下载、不写 Zotero</span>
       </footer>
     </div>
   );

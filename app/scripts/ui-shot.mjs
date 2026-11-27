@@ -15,6 +15,7 @@ page.on("pageerror", (error) => consoleErrors.push(String(error)));
 await page.goto(base, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);
 await page.addStyleTag({ content: ".topbar{position:static !important} .new-plan-side{position:static !important}" });
+const desktopNewOverflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
 await page.screenshot({ path: outDir + "/01-new-plan.png", fullPage: true });
 
 const sample = "围绕纤维素基摩擦纳米发电机，寻找近五年高质量综述，重点关注摩擦起电机理、纤维结构和可穿戴传感应用。";
@@ -34,6 +35,7 @@ await page.waitForFunction(() => !document.querySelector(".preview-loading"), nu
 await page.waitForTimeout(400);
 const planUrl = page.url();
 const planId = planUrl.split("/plans/")[1];
+const desktopPreviewOverflow = await page.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
 await page.addStyleTag({ content: ".preview-rail{position:static !important}" });
 await page.screenshot({ path: outDir + "/03-plan-preview.png", fullPage: true });
 
@@ -41,11 +43,13 @@ const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, de
 await mobile.goto(base, { waitUntil: "networkidle" });
 await mobile.evaluate(() => document.fonts.ready);
 await mobile.addStyleTag({ content: ".topbar{position:static !important}" });
+const mobileNewOverflow = await mobile.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
 await mobile.screenshot({ path: outDir + "/06-mobile-new-plan.png", fullPage: true });
 await mobile.goto(base + "#/plans/" + planId, { waitUntil: "networkidle" });
 await mobile.waitForSelector(".preview-head h1");
 await mobile.waitForTimeout(400);
 await mobile.screenshot({ path: outDir + "/08-mobile-preview-viewport.png" });
+const mobilePreviewOverflow = await mobile.evaluate(() => ({ scrollWidth: document.documentElement.scrollWidth, clientWidth: document.documentElement.clientWidth }));
 await mobile.addStyleTag({ content: ".topbar{position:static !important} .preview-rail{position:static !important}" });
 await mobile.screenshot({ path: outDir + "/07-mobile-preview.png", fullPage: true });
 
@@ -79,6 +83,7 @@ fs.writeFileSync(outDir + "/ui-run.json", JSON.stringify({
     authorization_denies_download: plan.authorization.does_not_grant.includes("下载全文 PDF")
   },
   run: runs.runs[0] ?? null,
+  overflow: { desktopNew: desktopNewOverflow, desktopPreview: desktopPreviewOverflow, mobileNew: mobileNewOverflow, mobilePreview: mobilePreviewOverflow },
   console_errors: consoleErrors,
   screenshots: fs.readdirSync(outDir).filter((name) => name.endsWith(".png")).sort()
 }, null, 2), "utf8");
