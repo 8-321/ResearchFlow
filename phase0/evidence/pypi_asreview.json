@@ -1,0 +1,8 @@
+{
+  "name": "asreview",
+  "version": "3.0.8",
+  "requires_python": ">=3.10",
+  "summary": "ASReview LAB - A tool for AI-assisted systematic reviews",
+  "license_field": "",
+  "checked_at": "2026-11-27T00:06:59.7768515+08:00"
+}

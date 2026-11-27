@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-cmn-Hans">
+<head>
+	<meta charset="UTF-8">
+	<!-- 启动看门狗(ES5)，须在所有样式表之前；见 docs/load-perf-20261013.md 第 2 节 -->
+	<script>
+(function () {
+try {
+var W = window, D = document, N = navigator, C = W.__BOOT_CFG__ || {}, G = 'chunk-reload-at', R = 'boot-retry';
+var SLOW = C.slow || 6000, HARD = C.hard || 90000, left = 0, tries = 0, handling = 0, timer;
+var CHUNK = /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Unable to preload CSS/;
+var T0 = Date.now() - performance.now();
+var T = {
+	queue: ['人有点多，正在排队加载', '小助手正在帮你取数据，请稍等一下'],
+	busy: ['服务器有点挤，正在排队', ''],
+	generic: ['加载遇到了点问题', '可能是网络波动或刚刚发布了新版本'],
+	timeout: ['加载时间有点长', '网络较慢，可以继续等待（加载完成会自动进入）或重新加载'],
+	offline: ['网络好像断开了', '恢复连接后会自动重新加载'],
+	old: ['浏览器版本过旧', '请使用最新版 Chrome、Edge、Safari 或 Firefox']
+};
+var V = { s: 'loading', k: '', m: '' };
+function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) {} }
+function put(id, v) { var e = D.getElementById(id); if (e && e.textContent !== v) e.textContent = v; }
+function paint() {
+	var r = D.getElementById('boot'), x = T[V.k] || ['', ''];
+	if (!r) return;
+	r.setAttribute('data-state', V.s); r.setAttribute('data-kind', V.k);
+	V.s == 'error' || V.s == 'unsupported' ? r.setAttribute('data-sad', '') : r.removeAttribute('data-sad');
+	put('boot-t', x[0]); put('boot-s', x[1]); put('boot-m', V.m);
+	put('boot-b', V.k == 'busy' ? '立即重试' : V.s == 'error' ? '重新加载' : '');
+}
+function show(k, m) { V.k = k; V.s = k == 'queue' || k == 'busy' ? k : k == 'old' ? 'unsupported' : 'error'; V.m = m || ''; paint(); }
+function kb() {
+	var n = 0, e = performance.getEntriesByType('resource'), i = e.length;
+	while (i--) if (e[i].name.indexOf(location.origin) == 0) n += e[i].transferSize || e[i].encodedBodySize || 0;
+	return Math.round(n / 1024);
+}
+// 60s 守卫，与 src/utils/chunkError.ts 共用 key；存储不可用当作刚刷过(免得死循环)
+function recent() { var t = ss(G); return t === undefined || Date.now() - t < 60000; }
+// 硬刷新：注销 SW(最多等 1.5s)再 reload；auto=自动触发，记时间戳
+function hard(auto) {
+	var done, go = function () { if (!done) { done = 1; W.location.reload(); } };
+	if (auto) ss(G, Date.now());
+	try {
+		N.serviceWorker.getRegistrations().then(function (a) { return Promise.all(a.map(function (r) { return r.unregister(); })); }).then(go, go);
+		setTimeout(go, 1500);
+	} catch (e) { go(); }
+}
+function auto() { if (recent()) return 0; hard(1); return 1; }
+function msg() { return left + ' 秒后自动重试（第 ' + tries + ' 次）'; }
+function wait() {
+	tries = (+ss(R) || 0) + 1; ss(R, tries);
+	left = Math.min(60, 5 * Math.pow(2, tries - 1)) + Math.floor(Math.random() * 4);
+	show('busy', msg());
+}
+// gone=4xx/被回退成html  busy=429/5xx/网络错误/超时  ok=偶发
+function probe(url, cb) {
+	var done, fin = function (k) { if (!done) { done = 1; cb(k); } };
+	setTimeout(function () { fin('busy'); }, 5000);
+	fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+		fin(r.status == 429 || r.status >= 500 ? 'busy' : r.status >= 400 || /text\/html/i.test(r.headers.get('content-type') || '') ? 'gone' : 'ok');
+	}, function () { fin('busy'); });
+}
+function fail(url, err) {
+	if (W.__appMounted || handling) return;
+	handling = 1;
+	if (N.onLine === false) return show('offline');
+	if (!url) return CHUNK.test(String(err)) && auto() || show('generic');
+	probe(url, function (k) {
+		if (!W.__appMounted) k == 'busy' ? wait() : auto() || (k == 'ok' ? wait() : show('generic'));
+	});
+}
+function tick() {
+	if (W.__appMounted) { clearInterval(timer); ss(R, null); return; }
+	var ms = Date.now() - T0;
+	if (!D.querySelector('script[src^="/@vite/client"]')) { // 开发模式首次编译慢，不算超时
+		if (V.s == 'loading' && ms >= SLOW) show('queue');
+		if ((V.s == 'loading' || V.s == 'queue') && ms >= HARD) show('timeout');
+	}
+	if (V.s == 'queue' || V.k == 'timeout') V.m = '已等待 ' + Math.round(ms / 1000) + ' 秒 · 已加载 ' + kb() + ' KB';
+	else if (V.s == 'busy') { if (--left <= 0) return W.location.reload(); V.m = msg(); }
+	paint();
+}
+W.__bootFail = function (err) { fail(null, err); };
+D.addEventListener('readystatechange', paint); // 解析完就补画(DOMContentLoaded 要等 module 脚本)
+if (!('noModule' in D.createElement('script'))) return show('old');
+W.addEventListener('error', function (e) {
+	var t = e.target, u = t && (t.src || t.href);
+	if (u && (t.nodeName == 'SCRIPT' || /stylesheet|modulepreload/.test(t.rel)) && u.indexOf(location.origin + '/assets/') == 0) fail(u);
+}, true);
+W.addEventListener('unhandledrejection', function (e) { if (CHUNK.test(String(e.reason))) fail(null, e.reason); });
+W.addEventListener('vite:preloadError', function (e) { fail(null, e.payload || 'Unable to preload CSS'); });
+W.addEventListener('online', function () { if (!W.__appMounted && V.k == 'offline') W.location.reload(); });
+D.addEventListener('click', function (e) { if (e.target.id == 'boot-b') hard(0); });
+timer = setInterval(tick, 1000);
+} catch (e) {}
+})();
+	</script>
+	<!-- 🔥 防止浏览器缓存 HTML 文件 -->
+	<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+	<meta http-equiv="Pragma" content="no-cache">
+	<meta http-equiv="Expires" content="0">
+	<!-- 浏览器 tab 图标：标准 favicon（必需） + SVG（高分屏更清晰，可选） -->
+	<link rel="icon" type="image/x-icon" href="/favicon.ico">
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+	<meta content="yes" name="apple-mobile-web-app-capable"/>
+	<link rel="apple-touch-icon" href="/favicon.ico">
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, viewport-fit=cover" />
+	<title>科研AI</title>
+	<!-- KaTeX 样式不在这里引：src/plugins/assets.ts 已把 katex/dist/katex.min.css 打进包里，CDN 这条是重复的，还会卡首屏渲染 -->
+	<!-- 重点是下面这行 -->
+	<!-- <script src="/mathjax/es5/tex-mml-chtml.js" id="MathJax-script" async></script> -->
+  <script type="module" crossorigin src="/assets/js/index-424cef69.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/js/vue-3c98c4ea.js">
+  <link rel="preload" as="style" href="/assets/css/index-0947709f.css">
+  <link rel="stylesheet" href="/assets/css/index-0947709f.css" media="print" onload="this.media='all'">
+<link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+
+<body class="dark:bg-black">
+	<div id="app">
+		<style>
+			body { margin: 0; }
+			.loading-wrap {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				height: 100vh;
+				background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+			}
+
+			/* AI科研主题加载动画 */
+			.ai-loader-svg {
+				width: 200px;
+				height: 200px;
+			}
+
+			/* 浮动科研图标动画 */
+			@keyframes float {
+				0%, 100% { transform: translate(0, 0); }
+				25% { transform: translate(5px, -10px); }
+				50% { transform: translate(-5px, -15px); }
+				75% { transform: translate(3px, -8px); }
+			}
+
+			.floating-icon {
+				position: absolute;
+				opacity: 0.4;
+				animation: float 6s ease-in-out infinite;
+			}
+
+			.icon-1 { left: 5%; top: 10%; animation-duration: 5s; }
+			.icon-2 { left: 10%; top: 60%; animation-duration: 6.5s; animation-delay: 1s; }
+			.icon-3 { left: 85%; top: 15%; animation-duration: 7s; animation-delay: 0.5s; }
+			.icon-4 { left: 90%; top: 70%; animation-duration: 5.5s; animation-delay: 1.5s; }
+			.icon-5 { left: 15%; top: 85%; animation-duration: 6s; animation-delay: 2s; }
+			.icon-6 { left: 80%; top: 50%; animation-duration: 7.5s; animation-delay: 0.8s; }
+			.icon-7 { left: 50%; top: 10%; animation-duration: 6.5s; animation-delay: 1.2s; }
+			.icon-8 { left: 25%; top: 30%; animation-duration: 6s; animation-delay: 0.3s; }
+
+			@media (prefers-color-scheme: dark) {
+				body { background: #121212; }
+			}
+
+			/* 排队/重试页：状态 data-state 由头部看门狗切换 */
+			#boot-card{display:none;flex-direction:column;align-items:center;box-sizing:border-box;width:min(360px,calc(100% - 32px));padding:24px 24px 28px;border-radius:24px;background:rgba(15,23,42,.62);text-align:center;font-family:system-ui,-apple-system,sans-serif;animation:bi .5s ease-out}
+			#boot:not([data-state=loading]) #boot-card{display:flex}
+			#boot:not([data-state=loading]) .ai-loader-svg{display:none}
+			#boot:not([data-state=loading]) .floating-icon{opacity:.14}
+			#boot-t{margin:16px 0 0;font-size:18px;font-weight:600;line-height:1.4;color:#e2e8f0}
+			#boot-s{margin:8px 0 0;font-size:14px;line-height:1.6;color:#94a3b8;text-wrap:balance}
+			#boot-m{margin:10px 0 0;font-size:13px;color:#94a3b8;font-variant-numeric:tabular-nums}
+			#boot-s:empty,#boot-m:empty,#boot-b:empty{display:none}
+			#boot-b{margin-top:22px;padding:10px 26px;border:0;border-radius:999px;background:#2563eb;color:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+			#boot-b:hover{background:#1d4ed8}
+			#boot-b:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+			.bm{width:280px;max-width:100%;overflow:visible}
+			.bm .b{animation:bob 2.8s ease-in-out infinite}
+			.bm .s{animation:stp 7s ease-in-out infinite}
+			.bm .e,.bm .mo{transform-box:fill-box;transform-origin:center}
+			.bm .an,.bm .cs{transform-box:fill-box;transform-origin:50% 100%}
+			.bm .e{animation:bl 4.6s infinite}
+			.bm .gl{animation:gl 2s ease-in-out infinite}
+			.bm .cs{animation:sw 2.4s ease-in-out infinite alternate}
+			.bm .x,.bm .sd{display:none}
+			[data-sad] .bm .x,[data-sad] .bm .sd{display:inline}
+			[data-sad] .bm .e,[data-sad] .bm .nc,[data-sad] .bm .gs{display:none}
+			[data-sad] .bm .s{animation:none;transform-origin:84px 88px;transform:translateX(36px) scale(1.3)}
+			[data-sad] .bm .an{transform:rotate(26deg)}
+			[data-sad] .bm .mo{transform:scaleY(-1)}
+			@keyframes bi{from{opacity:0;transform:translateY(8px)}}
+			@keyframes bob{50%{transform:translateY(-3px)}}
+			@keyframes stp{0%,58%{transform:none}64%{transform:translate(9px,-4px)}68%,86%{transform:translateX(9px)}to{transform:none}}
+			@keyframes bl{0%,92%,to{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+			@keyframes gl{0%,to{opacity:.25}50%{opacity:.8}}
+			@keyframes sw{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+			@media(prefers-reduced-motion:reduce){#boot *{animation:none!important}}
+		</style>
+		<div class="loading-wrap" id="boot" data-state="loading">
+			<!-- 🔥 浮动的科研图标 -->
+			<!-- 烧杯1 -->
+			<svg class="floating-icon icon-1" width="50" height="50" viewBox="0 0 100 100">
+				<path d="M30 10 L30 40 L20 80 Q20 90 30 90 L70 90 Q80 90 80 80 L70 40 L70 10 Z"
+					  fill="none" stroke="#3b82f6" stroke-width="3"/>
+				<line x1="25" y1="10" x2="75" y2="10" stroke="#3b82f6" stroke-width="3"/>
+				<ellipse cx="50" cy="70" rx="15" ry="8" fill="#60a5fa" opacity="0.3">
+					<animate attributeName="opacity" values="0.2;0.4;0.2" dur="2s" repeatCount="indefinite"/>
+				</ellipse>
+			</svg>
+
+			<!-- 放大镜1 -->
+			<svg class="floating-icon icon-2" width="50" height="50" viewBox="0 0 100 100">
+				<circle cx="40" cy="40" r="25" fill="none" stroke="#06b6d4" stroke-width="3"/>
+				<line x1="58" y1="58" x2="80" y2="80" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+			</svg>
+
+			<!-- 文档1 -->
+			<svg class="floating-icon icon-3" width="50" height="50" viewBox="0 0 100 100">
+				<rect x="20" y="15" width="60" height="70" rx="5" fill="none" stroke="#8b5cf6" stroke-width="3"/>
+				<line x1="30" y1="30" x2="70" y2="30" stroke="#8b5cf6" stroke-width="2"/>
+				<line x1="30" y1="45" x2="70" y2="45" stroke="#8b5cf6" stroke-width="2"/>
+				<line x1="30" y1="60" x2="60" y2="60" stroke="#8b5cf6" stroke-width="2"/>
+			</svg>
+
+			<!-- 烧杯2 -->
+			<svg class="floating-icon icon-4" width="50" height="50" viewBox="0 0 100 100">
+				<path d="M30 10 L30 40 L20 80 Q20 90 30 90 L70 90 Q80 90 80 80 L70 40 L70 10 Z"
+					  fill="none" stroke="#10b981" stroke-width="3"/>
+				<line x1="25" y1="10" x2="75" y2="10" stroke="#10b981" stroke-width="3"/>
+				<ellipse cx="50" cy="70" rx="15" ry="8" fill="#34d399" opacity="0.3">
+					<animate attributeName="opacity" values="0.2;0.4;0.2" dur="2.5s" repeatCount="indefinite"/>
+				</ellipse>
+			</svg>
+
+			<!-- 分子结构1 -->
+			<svg class="floating-icon icon-5" width="60" height="60" viewBox="0 0 100 100">
+				<circle cx="50" cy="50" r="6" fill="#ec4899"/>
+				<circle cx="30" cy="35" r="5" fill="#8b5cf6"/>
+				<circle cx="70" cy="35" r="5" fill="#06b6d4"/>
+				<circle cx="50" cy="70" r="5" fill="#f59e0b"/>
+				<line x1="50" y1="50" x2="30" y2="35" stroke="#ec4899" stroke-width="2" opacity="0.6"/>
+				<line x1="50" y1="50" x2="70" y2="35" stroke="#ec4899" stroke-width="2" opacity="0.6"/>
+				<line x1="50" y1="50" x2="50" y2="70" stroke="#ec4899" stroke-width="2" opacity="0.6"/>
+			</svg>
+
+			<!-- 原子图标 -->
+			<svg class="floating-icon icon-6" width="55" height="55" viewBox="0 0 100 100">
+				<circle cx="50" cy="50" r="6" fill="#f59e0b"/>
+				<ellipse cx="50" cy="50" rx="30" ry="12" fill="none" stroke="#f59e0b" stroke-width="2"/>
+				<ellipse cx="50" cy="50" rx="30" ry="12" fill="none" stroke="#f59e0b" stroke-width="2"
+						 style="transform: rotate(60deg); transform-origin: 50% 50%;"/>
+				<ellipse cx="50" cy="50" rx="30" ry="12" fill="none" stroke="#f59e0b" stroke-width="2"
+						 style="transform: rotate(120deg); transform-origin: 50% 50%;"/>
+				<circle cx="80" cy="50" r="4" fill="#fbbf24"/>
+			</svg>
+
+			<!-- DNA螺旋 -->
+			<svg class="floating-icon icon-7" width="55" height="80" viewBox="0 0 100 140">
+				<path d="M 30,20 Q 50,30 70,20 Q 50,30 30,40 Q 50,50 70,40 Q 50,50 30,60 Q 50,70 70,60 Q 50,70 30,80 Q 50,90 70,80 Q 50,90 30,100 Q 50,110 70,100"
+					  fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+				<path d="M 70,20 Q 50,30 30,20 Q 50,30 70,40 Q 50,50 30,40 Q 50,50 70,60 Q 50,70 30,60 Q 50,70 70,80 Q 50,90 30,80 Q 50,90 70,100 Q 50,110 30,100"
+					  fill="none" stroke="#06b6d4" stroke-width="2.5"/>
+			</svg>
+
+			<!-- 齿轮图标 -->
+			<svg class="floating-icon icon-8" width="50" height="50" viewBox="0 0 100 100">
+				<circle cx="50" cy="50" r="18" fill="none" stroke="#14b8a6" stroke-width="3"/>
+				<circle cx="50" cy="50" r="9" fill="none" stroke="#14b8a6" stroke-width="2"/>
+				<rect x="46" y="23" width="8" height="12" fill="#14b8a6" rx="1"/>
+				<rect x="46" y="65" width="8" height="12" fill="#14b8a6" rx="1"/>
+				<rect x="23" y="46" width="12" height="8" fill="#14b8a6" rx="1"/>
+				<rect x="65" y="46" width="12" height="8" fill="#14b8a6" rx="1"/>
+			</svg>
+
+			<!-- 🔥 AI科研主题SVG加载动画 -->
+			<svg class="ai-loader-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+				<defs>
+					<!-- 渐变色定义 -->
+					<linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+						<stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+						<stop offset="100%" style="stop-color:#06b6d4;stop-opacity:1" />
+					</linearGradient>
+					<linearGradient id="purpleGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+						<stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:1" />
+						<stop offset="100%" style="stop-color:#a78bfa;stop-opacity:1" />
+					</linearGradient>
+					<!-- 光晕效果 -->
+					<filter id="glow">
+						<feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+						<feMerge>
+							<feMergeNode in="coloredBlur"/>
+							<feMergeNode in="SourceGraphic"/>
+						</feMerge>
+					</filter>
+				</defs>
+
+				<!-- 中心AI大脑/芯片图标 -->
+				<g transform="translate(100, 100)">
+					<!-- 外圈旋转 -->
+					<circle cx="0" cy="0" r="50" stroke="url(#blueGradient)" stroke-width="2" fill="none" opacity="0.6">
+						<animate attributeName="r" values="50;55;50" dur="2s" repeatCount="indefinite"/>
+						<animate attributeName="opacity" values="0.6;0.3;0.6" dur="2s" repeatCount="indefinite"/>
+					</circle>
+
+					<!-- 中间芯片/大脑 -->
+					<rect x="-25" y="-25" width="50" height="50" rx="8" fill="rgba(59,130,246,0.2)"
+						  stroke="url(#blueGradient)" stroke-width="2">
+						<animate attributeName="fill-opacity" values="0.2;0.4;0.2" dur="2s" repeatCount="indefinite"/>
+					</rect>
+
+					<!-- 芯片内部电路纹理 -->
+					<g opacity="0.8">
+						<!-- 横向线条 -->
+						<line x1="-15" y1="-10" x2="15" y2="-10" stroke="#3b82f6" stroke-width="1.5"/>
+						<line x1="-15" y1="0" x2="15" y2="0" stroke="#3b82f6" stroke-width="1.5"/>
+						<line x1="-15" y1="10" x2="15" y2="10" stroke="#3b82f6" stroke-width="1.5"/>
+						<!-- 纵向线条 -->
+						<line x1="-10" y1="-15" x2="-10" y2="15" stroke="#06b6d4" stroke-width="1.5"/>
+						<line x1="0" y1="-15" x2="0" y2="15" stroke="#06b6d4" stroke-width="1.5"/>
+						<line x1="10" y1="-15" x2="10" y2="15" stroke="#06b6d4" stroke-width="1.5"/>
+						<!-- 中心节点 -->
+						<circle cx="0" cy="0" r="4" fill="#8b5cf6">
+							<animate attributeName="r" values="4;6;4" dur="1.5s" repeatCount="indefinite"/>
+						</circle>
+					</g>
+
+					<!-- 四个角的数据流入点 -->
+					<g filter="url(#glow)">
+						<!-- 左上 -->
+						<circle cx="-35" cy="-35" r="3" fill="#3b82f6">
+							<animate attributeName="opacity" values="1;0.3;1" dur="1.5s" begin="0s" repeatCount="indefinite"/>
+						</circle>
+						<!-- 右上 -->
+						<circle cx="35" cy="-35" r="3" fill="#06b6d4">
+							<animate attributeName="opacity" values="1;0.3;1" dur="1.5s" begin="0.375s" repeatCount="indefinite"/>
+						</circle>
+						<!-- 左下 -->
+						<circle cx="-35" cy="35" r="3" fill="#8b5cf6">
+							<animate attributeName="opacity" values="1;0.3;1" dur="1.5s" begin="0.75s" repeatCount="indefinite"/>
+						</circle>
+						<!-- 右下 -->
+						<circle cx="35" cy="35" r="3" fill="#a78bfa">
+							<animate attributeName="opacity" values="1;0.3;1" dur="1.5s" begin="1.125s" repeatCount="indefinite"/>
+						</circle>
+					</g>
+
+					<!-- 连接线（从角落到中心） -->
+					<g stroke-width="1.5" opacity="0.6">
+						<line x1="-35" y1="-35" x2="-25" y2="-25" stroke="#3b82f6">
+							<animate attributeName="opacity" values="0.3;0.8;0.3" dur="1.5s" begin="0s" repeatCount="indefinite"/>
+						</line>
+						<line x1="35" y1="-35" x2="25" y2="-25" stroke="#06b6d4">
+							<animate attributeName="opacity" values="0.3;0.8;0.3" dur="1.5s" begin="0.375s" repeatCount="indefinite"/>
+						</line>
+						<line x1="-35" y1="35" x2="-25" y2="25" stroke="#8b5cf6">
+							<animate attributeName="opacity" values="0.3;0.8;0.3" dur="1.5s" begin="0.75s" repeatCount="indefinite"/>
+						</line>
+						<line x1="35" y1="35" x2="25" y2="25" stroke="#a78bfa">
+							<animate attributeName="opacity" values="0.3;0.8;0.3" dur="1.5s" begin="1.125s" repeatCount="indefinite"/>
+						</line>
+					</g>
+
+					<!-- 旋转的外圈齿轮 -->
+					<g opacity="0.4">
+						<circle cx="0" cy="-65" r="5" fill="url(#purpleGradient)">
+							<animateTransform attributeName="transform" type="rotate"
+								from="0 0 0" to="360 0 0" dur="8s" repeatCount="indefinite"/>
+						</circle>
+						<circle cx="65" cy="0" r="5" fill="url(#purpleGradient)">
+							<animateTransform attributeName="transform" type="rotate"
+								from="0 0 0" to="360 0 0" dur="8s" repeatCount="indefinite"/>
+						</circle>
+						<circle cx="0" cy="65" r="5" fill="url(#purpleGradient)">
+							<animateTransform attributeName="transform" type="rotate"
+								from="0 0 0" to="360 0 0" dur="8s" repeatCount="indefinite"/>
+						</circle>
+						<circle cx="-65" cy="0" r="5" fill="url(#purpleGradient)">
+							<animateTransform attributeName="transform" type="rotate"
+								from="0 0 0" to="360 0 0" dur="8s" repeatCount="indefinite"/>
+						</circle>
+					</g>
+				</g>
+
+				<!-- 底部文字 -->
+				<text x="100" y="170" text-anchor="middle" fill="#3b82f6" font-size="14" font-family="system-ui, -apple-system, sans-serif" font-weight="500">
+					AI正在加载...
+					<animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+				</text>
+			</svg>
+			<div id="boot-card">
+				<svg class="bm" viewBox="0 0 240 96" aria-hidden="true">
+					<defs><g id="gh"><rect x="-22" y="-20" width="44" height="38" rx="11"/><rect x="-14" y="18" width="10" height="7" rx="3"/><rect x="4" y="18" width="10" height="7" rx="3"/><rect x="-1" y="-31" width="2" height="11"/><circle cy="-34" r="4"/></g></defs>
+					<path d="M10 88h220" stroke="#334155" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 7"/>
+					<g class="s">
+						<g class="gs" fill="#94a3b8" fill-opacity=".22">
+							<g class="b" style="animation-delay:.5s"><use href="#gh" x="196" y="63"/></g>
+							<g class="b" style="animation-delay:.25s"><use href="#gh" x="140" y="63"/></g>
+						</g>
+						<g transform="translate(84 63)"><g class="b" stroke-linecap="round" stroke-linejoin="round">
+							<g class="nc"><path d="M-22 4l-9-13" fill="none" stroke="#94a3b8" stroke-width="2"/><g class="cs"><rect x="-47" y="-32" width="28" height="22" rx="5" fill="#e2e8f0"/><text x="-33" y="-16" text-anchor="middle" font-size="14" font-weight="700" fill="#0f172a">3</text></g></g>
+							<g class="an"><path d="M0-20v-10" stroke="#06b6d4" stroke-width="2.2"/><circle class="gl" cy="-35" r="8" fill="#06b6d4"/><circle cy="-35" r="3.6" fill="#22d3ee"/></g>
+							<rect x="-22" y="-20" width="44" height="38" rx="11" fill="rgba(59,130,246,.22)" stroke="#3b82f6" stroke-width="2.2"/>
+							<g fill="#3b82f6"><rect x="-14" y="18" width="10" height="7" rx="3"/><rect x="4" y="18" width="10" height="7" rx="3"/></g>
+							<g fill="#e2e8f0"><circle class="e" cx="-8" cy="-4" r="3.4"/><circle class="e" cx="8" cy="-4" r="3.4"/></g>
+							<path class="x" d="M-12-9l7 5-7 5M12-9l-7 5 7 5" fill="none" stroke="#e2e8f0" stroke-width="2.4"/>
+							<path class="mo" d="M-5 8q5 4 10 0" fill="none" stroke="#94a3b8" stroke-width="2"/>
+							<path class="sd" d="M21-24q-4 6 0 9 4-3 0-9z" fill="#7dd3fc"/>
+						</g></g>
+					</g>
+				</svg>
+				<div role="status" aria-live="polite"><h1 id="boot-t"></h1><p id="boot-s"></p></div>
+				<p id="boot-m"></p>
+				<button id="boot-b" type="button"></button>
+			</div>
+		</div>
+	</div>
+	
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+The ASReview LAB documentation — ASReview LAB 3.0.8 documentation 
+ Skip to main content 
+ Back to top Ctrl + K 
+ ASReview LAB 2.0 is now available! Try it out . 
+ ASReview LAB guide 
+ Server guide 
+ Technical guide 
+ Changelog 
+ asreview.ai 
+ More 
+ Donate to ASReview 
+ AI-Lab at Utrecht University 
+ Search Ctrl + K 
+ System Settings 
+ Light 
+ Dark 
+ GitHub 
+ PyPI 
+ Search Ctrl + K 
+ ASReview LAB guide 
+ Server guide 
+ Technical guide 
+ Changelog 
+ asreview.ai 
+ Donate to ASReview 
+ AI-Lab at Utrecht University 
+ System Settings 
+ Light 
+ Dark 
+ GitHub 
+ PyPI 
+ The ASReview LAB documentation # 
+ Join the movement towards fast, open, and transparent systematic reviews. 
+ Fast screening 
+ Powerful and customizable AI to screen large volumes of text, achieving up to 95% time savings. https://doi.org/10.1038/s42256-020-00287-7 
+ Transparant and reproducible 
+ Engage in a fully open and transparent interaction with the AI where you are the oracle. https://osf.io/preprints/psyarxiv/g93zf 
+ Customizable interface 
+ Customize your review environment, offering light and dark modes, adding tags and AI-aided highlighting. 
+ Simulate and validate 
+ Utilize the robust simulation tool to predict AI performance and validate your, another reviewer’s or LLM findings lab/simulation_overview.html 
+ CLI and API 
+ Access extensive command-line options and API integration for advanced customization. technical/index.html 
+ Community 
+ Join a community where open discussions and shared insights contribute to the continuous improvement. https://github.com/asreview/asreview/discussions 
+ ASReview LAB explained in 2 minutes # 
+ User guide # 
+ ASReview LAB guide 
+ Introduction 
+ Open Science 
+ Installation 
+ Start ASReview LAB 
+ Troubleshooting 
+ Prepare your data 
+ Data format 
+ Fully, partially, and unlabeled data 
+ AI Models 
+ ASReview Dory 
+ Start a review 
+ Screening 
+ Progress and results 
+ Validation reviews 
+ Manage projects 
+ Simulate a review 
+ Simulation via command line 
+ Simulate with Python API 
+ Server guide # 
+ All documentation for the ASReview LAB Server 
+ Server guide 
+ ASReview LAB Server 
+ Installation 
+ Authentication 
+ Auth-Tool 
+ Server configuration 
+ Migration 
+ Technical guide # 
+ All technical documentation and reources 
+ Technical guide 
+ Architecture 
+ Command Line 
+ Developing Extensions 
+ Access data from ASReview file 
+ asreview 
+ Indices and tables 
+ next 
+ ASReview LAB guide 
+ © Copyright 2026, ASReview LAB developers. 
+ Created using Sphinx 9.1.0. 
+ Built with the PyData Sphinx Theme 0.19.0.

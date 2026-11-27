@@ -1,0 +1,8 @@
+{
+  "name": "pdf2zh-next",
+  "version": "2.10.2",
+  "requires_python": "<3.14,>=3.10",
+  "summary": "PDF Translator based on BabelDOC",
+  "license_field": "",
+  "checked_at": "2026-11-27T00:06:58.6575316+08:00"
+}

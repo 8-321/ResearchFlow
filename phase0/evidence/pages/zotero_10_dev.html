@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<!-- Required meta tags -->
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+		<meta name="description" content="Zotero is a free, easy-to-use tool to help you collect, organize, cite, and share research."/>
+
+<title>Zotero 10 for Developers | Zotero Documentation</title>
+
+		<link rel="stylesheet" href="/static/css/bs4/web-components.min.1795035052.css" type="text/css"/>
+		<style nonce="TYBwddYKKwP8ufPghoVfZM5PMuH2UmxCJNLpGm9e">
+			.jumbotron #ios-link, .jumbotron .mobile-link {
+				color: inherit;
+				text-decoration: underline;
+			}
+		</style>
+
+		<script type="text/javascript" charset="utf-8" nonce="GEvnb2EkGeWCZ3H9qsJ3rHSV4UgubLjZxNszw4v6">
+			window.zoteroConfig = {
+				installData: {}
+			};
+			if(!window.Zotero){
+				window.Zotero = {};
+			}
+			if(typeof window.zoteroData == 'undefined'){
+				window.zoteroData = {};
+			}
+		</script>
+
+		<script src="/static/js/bs4/web-components.min.1795035049.js"></script>
+		<script type="text/javascript" charset="utf-8" nonce="GEvnb2EkGeWCZ3H9qsJ3rHSV4UgubLjZxNszw4v6">
+			WebFont.load({
+				custom: {
+					families: [
+						'AvenirNextLTPro:n3',
+						'AvenirNextLTPro:i3',
+						'AvenirNextLTPro:n4',
+						'AvenirNextLTPro:i4',
+						'AvenirNextLTPro:n6',
+						'AvenirNextLTPro:i6'
+					]
+				}
+			});
+
+					</script>
+	</head>
+	<body>
+		<!-- hidden area for possible JS messages -->
+		<ul class="messages"></ul>
+		<header class="mobile-header d-lg-none d-xl-none">
+			<nav>
+				<ul class="mobile-nav">
+					<li class="active"><a class="nav-link" href="/">Zotero</a></li>
+										<li><a class="nav-link" href="/groups/">Groups</a></li>
+					<li><a class="nav-link" href="/support/">Documentation</a></li>
+					<li><a class="nav-link" href="https://forums.zotero.org/">Forums</a></li>
+					<li><a class="nav-link" href="/getinvolved">Get Involved</a></li>
+										<li><a class="nav-link separated" href="/user/login/">Log In</a></li>
+					<li><a class="nav-link" href="/user/register/">Sign Up</a></li>
+																<li><a class="nav-link separated" href="/storage">Upgrade Storage</a></li>
+														</ul>
+			</nav>
+		</header>
+		<div class="nav-cover"></div>
+		<div class="site-wrapper">
+			<header class="main-header border-bottom">
+				<div class="container">
+					<a href="/" class="brand">
+						<img src="/static/images/bs4theme/zotero-logo.1775160902.svg" width="108" height="32" alt="Zotero">
+					</a>
+					<nav>
+						<ul class="main-nav d-none d-lg-flex">
+														<li class="nav-item active"><a href="/groups/" class="nav-link">Groups</a></li>
+							<li class="nav-item"><a href="/support/" class="nav-link">Documentation</a></li>
+							<li class="nav-item"><a href="https://forums.zotero.org/discussions" class="nav-link">Forums</a></li>
+							<li class="nav-item"><a href="/getinvolved" class="nav-link">Get Involved</a></li>
+														<li class="nav-item"><a href="/user/login/" class="nav-link log-in">Log In</a></li>
+																						<li class="nav-item"><a href="/storage" class="btn btn-sm btn-secondary upgrade-storage">Upgrade Storage</a></li>
+																				</ul>
+					</nav>
+					<button class="btn btn-link nav-toggle d-lg-none">
+						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 18">
+						  <path d="M1,1H23M1,9H23M1,17H23" stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2"/>
+						</svg>
+					</button>
+				</div>
+			</header>
+<main>
+  <div class="zotero-docs-page">
+    
+
+<style>
+  @font-face {
+    font-family: 'Inter';
+    font-weight: 400;
+    font-display: swap;
+    src: url('/support/_fonts/inter/Inter-Regular.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-weight: 500;
+    font-display: swap;
+    src: url('/support/_fonts/inter/Inter-Medium.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-weight: 600;
+    font-display: swap;
+    src: url('/support/_fonts/inter/Inter-SemiBold.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Inter';
+    font-weight: 700;
+    font-display: swap;
+    src: url('/support/_fonts/inter/Inter-Bold.woff2') format('woff2');
+  }
+
+  .zotero-docs {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 720px) 200px;
+    justify-content: center;
+    gap: 2.5em;
+    margin: 1.5em auto;
+    padding: 0 1em;
+    max-width: 1320px;
+    box-sizing: border-box;
+    font-family: Inter, sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    color: #222;
+  }
+  @media (max-width: 1240px) {
+    .zotero-docs {
+      grid-template-columns: 220px minmax(0, 1fr) 200px;
+    }
+  }
+  @media (max-width: 1100px) {
+    .zotero-docs {
+      grid-template-columns: 220px minmax(0, 1fr);
+    }
+    .zotero-docs-toc { display: none; }
+  }
+  @media (max-width: 800px) {
+    .zotero-docs {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ----- Content ----- */
+  .zotero-docs-content {
+    min-width: 0;
+  }
+  .zotero-docs-content h1,
+  .zotero-docs-content h2,
+  .zotero-docs-content h3,
+  .zotero-docs-content h4,
+  .zotero-docs-content h5,
+  .zotero-docs-content h6 {
+    font-family: inherit;
+    font-weight: bold;
+    margin: 0 0 0.6em;
+    line-height: 1.3;
+    clear: left;
+  }
+  .zotero-docs-content h1,
+  .zotero-docs-content h2 { padding-top: 1.4em; }
+  .zotero-docs-content h3,
+  .zotero-docs-content h4 { padding-top: 0.8em; }
+  .zotero-docs-content h5,
+  .zotero-docs-content h6 { padding-top: 0.4em; }
+  .zotero-docs-content > h1:first-child { padding-top: 0; }
+  .zotero-docs-content :is(h1,h2,h3,h4,h5,h6) + :is(h1,h2,h3,h4,h5,h6) {
+    padding-top: 0.5em;
+  }
+  .zotero-docs-content h1 {
+    font-size: 200%;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 0.2em;
+  }
+  .zotero-docs-content h2 {
+    font-size: 155%;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 0.15em;
+  }
+  .zotero-docs-content h3 { font-size: 125%; }
+  .zotero-docs-content h4 { font-size: 110%; }
+  .zotero-docs-content h5 { font-size: 100%; color: #555; }
+  .zotero-docs-content h6 {
+    font-size: 88%; color: #555;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .zotero-docs-content p,
+  .zotero-docs-content ul,
+  .zotero-docs-content ol {
+    margin: 0 0 1.3em;
+  }
+  /* Default list items get minimal spacing; this covers both tight lists and
+     loose lists whose items happen to be a single short paragraph. */
+  .zotero-docs-content li { margin: 0.25em 0; }
+  /* Genuinely multi-block items (e.g., a paragraph followed by another
+     paragraph or a nested list) get more breathing room. */
+  .zotero-docs-content li:has(> p + *) { margin: 0.7em 0; }
+  .zotero-docs-content li > ul,
+  .zotero-docs-content li > ol { margin: 0.2em 0 0.4em; }
+  .zotero-docs-content code,
+  .zotero-docs-content pre {
+    font-family: Consolas, "Liberation Mono", Courier, monospace;
+    font-size: 100%;
+  }
+  .zotero-docs-content code {
+    background: #f0f4f8;
+    color: inherit;
+    padding: 0.1em 0.35em;
+    border: 1px solid #dde2e8;
+    border-radius: 3px;
+  }
+  .zotero-docs-content table code {
+    background: none;
+    border: none;
+    padding: 0;
+  }
+  /* Multi-line inline code (from flattened Dokuwiki `<code>` blocks inside
+     table cells) preserves newlines via `&#10;` entities. */
+  .zotero-docs-content code.multiline {
+    display: block;
+    white-space: pre;
+    margin: 0.3em 0;
+    padding: 0.5em 0.7em;
+    background: #f0f4f8;
+    border: 1px solid #dde2e8;
+    border-radius: 3px;
+    font-size: 100%;
+  }
+  .zotero-docs-content pre {
+    background: #f6f8fa;
+    padding: 0.8em 1em;
+    border: 1px solid #dde2e8;
+    border-radius: 4px;
+    overflow-x: auto;
+  }
+  /* Syntax highlighting (Pygments "vs" theme) */
+  .zotero-docs-content .codehilite { background: transparent; }
+  .zotero-docs-content .codehilite .hll { background-color: #ffc; }
+  .zotero-docs-content .codehilite .c,
+  .zotero-docs-content .codehilite .ch,
+  .zotero-docs-content .codehilite .cm,
+  .zotero-docs-content .codehilite .cpf,
+  .zotero-docs-content .codehilite .c1,
+  .zotero-docs-content .codehilite .cs { color: #008000; }
+  .zotero-docs-content .codehilite .k,
+  .zotero-docs-content .codehilite .kc,
+  .zotero-docs-content .codehilite .kd,
+  .zotero-docs-content .codehilite .kn,
+  .zotero-docs-content .codehilite .kp,
+  .zotero-docs-content .codehilite .kr,
+  .zotero-docs-content .codehilite .cp,
+  .zotero-docs-content .codehilite .ow { color: #00F; }
+  .zotero-docs-content .codehilite .kt,
+  .zotero-docs-content .codehilite .nc { color: #2B91AF; }
+  .zotero-docs-content .codehilite .s,
+  .zotero-docs-content .codehilite .sa,
+  .zotero-docs-content .codehilite .sb,
+  .zotero-docs-content .codehilite .sc,
+  .zotero-docs-content .codehilite .dl,
+  .zotero-docs-content .codehilite .sd,
+  .zotero-docs-content .codehilite .s2,
+  .zotero-docs-content .codehilite .se,
+  .zotero-docs-content .codehilite .sh,
+  .zotero-docs-content .codehilite .si,
+  .zotero-docs-content .codehilite .sx,
+  .zotero-docs-content .codehilite .sr,
+  .zotero-docs-content .codehilite .s1,
+  .zotero-docs-content .codehilite .ss { color: #A31515; }
+  .zotero-docs-content pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+  }
+  .zotero-docs-content table {
+    border-collapse: collapse;
+    margin: 0 0 1.1em;
+    font-size: 95%;
+    width: 100%;
+  }
+  .zotero-docs-content table th,
+  .zotero-docs-content table td {
+    border: 1px solid #ddd;
+    padding: 0.45em 0.7em;
+    text-align: left;
+    vertical-align: top;
+  }
+  .zotero-docs-content table th {
+    background: #f3f3f3;
+    font-weight: 600;
+  }
+  .zotero-docs-content table tr:nth-child(2n) td {
+    background: #fafafa;
+  }
+  .zotero-docs-content img {
+    max-width: 100%;
+    height: auto;
+  }
+  .zotero-docs-content img.align-left {
+    float: left; margin: 0 1em 0.5em 0;
+  }
+  .zotero-docs-content img.align-right {
+    float: right; margin: 0 0 0.5em 1em;
+  }
+  .zotero-docs-content img.align-center {
+    display: block; margin: 0.5em auto;
+  }
+  .zotero-docs-content a {
+    text-decoration: underline;
+    text-decoration-color: rgba(0, 102, 204, 0.4);
+    text-underline-offset: 2px;
+    transition: text-decoration-color 0.15s;
+  }
+  .zotero-docs-content a:hover {
+    text-decoration-color: currentColor;
+  }
+  .zotero-docs-content a.missing-link {
+    color: #006;
+    text-decoration-style: dashed;
+  }
+  .zotero-docs-content a[href^="http"]:not([href*=".zotero.org"]):not([href*="//zotero.org"])::after {
+    content: "";
+    display: inline-block;
+    width: 0.85em;
+    height: 0.85em;
+    margin-left: 0.25em;
+    vertical-align: -1px;
+    background-color: currentColor;
+    opacity: 0.8;
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/><polyline points='15 3 21 3 21 9'/><line x1='10' y1='14' x2='21' y2='3'/></svg>");
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/><polyline points='15 3 21 3 21 9'/><line x1='10' y1='14' x2='21' y2='3'/></svg>");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+  .zotero-docs-content .headerlink {
+    color: #aaa; text-decoration: none; margin-left: 0.25em;
+    opacity: 0; transition: opacity 0.15s, color 0.15s;
+  }
+  .zotero-docs-content :hover > .headerlink,
+  .zotero-docs-content .headerlink:focus { opacity: 1; }
+  .zotero-docs-content .headerlink:hover { color: #555; }
+  /* The top-level page heading already serves as the page title; suppress
+     its permalink # — there's nothing useful to link to. */
+  .zotero-docs-content > :is(h1, h2):first-child .headerlink {
+    display: none;
+  }
+
+  /* ----- Left sidebar (global nav) ----- */
+  .zotero-docs-nav {
+    font-size: 0.9em;
+    line-height: 1.45;
+    position: sticky;
+    top: 1em;
+    max-height: calc(100vh - 2em);
+    display: flex;
+    flex-direction: column;
+  }
+  /* Search box stays fixed at the top of the sidebar; the nav list scrolls
+     within its own space. The search dropdown can overflow the nav freely
+     because the nav container itself doesn't clip. */
+  .zotero-docs-nav > ul {
+    overflow-y: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  /* At narrow widths (e.g. high zoom), collapse the sidebar into normal
+     page flow above the content: drop sticky positioning, the flex layout,
+     and the inner ul's scrollbox. Must come AFTER the default nav rules so
+     it wins on source order. DOM order is nav → article → aside, so it
+     naturally lands above the content. */
+  @media (max-width: 800px) {
+    .zotero-docs-nav {
+      position: static;
+      max-height: none;
+      overflow: visible;
+      display: block;
+      padding-bottom: 1em;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 1.5em;
+    }
+    .zotero-docs-nav > ul {
+      overflow: visible;
+      flex: none;
+    }
+  }
+  .zotero-docs-search {
+    position: relative;
+    margin-bottom: 1em;
+  }
+  .zotero-docs-search input {
+    width: 100%;
+    padding: 0.45em 0.7em;
+    font: inherit;
+    font-size: 0.95em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+  }
+  .zotero-docs-search input:focus {
+    outline: none;
+    border-color: #1a3a6e;
+  }
+  .zotero-docs-search-results {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    max-height: 60vh;
+    overflow-y: auto;
+    z-index: 100;
+    display: none;
+  }
+  .zotero-docs-search-results.open { display: block; }
+  .zotero-docs-search-results article {
+    display: block;
+    padding: 0.5em 0.7em;
+    margin: 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .zotero-docs-search-results article:last-child { border-bottom: none; }
+  .zotero-docs-search-results h3 {
+    display: block;
+    margin: 0 0 0.15em;
+    padding: 0;
+    font-size: 0.95em;
+    font-weight: 600;
+  }
+  .zotero-docs-search-results h3 a {
+    display: inline;
+    padding: 0;
+    margin: 0;
+    text-indent: 0;
+    text-decoration: none;
+  }
+  .zotero-docs-search-results h3 a:hover { text-decoration: underline; }
+  .zotero-docs-search-results p {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  .zotero-docs-search-context {
+    color: #888;
+    font-weight: 400;
+  }
+  .zotero-docs-search-results h3 a {
+    color: #1a3a6e;
+    text-decoration: none;
+  }
+  .zotero-docs-search-results h3 a:hover,
+  .zotero-docs-search-results h3 a:focus {
+    text-decoration: underline;
+    outline: none;
+  }
+  .zotero-docs-search-results article:focus-within {
+    background: #f5f8fc;
+  }
+  .zotero-docs-search-results p {
+    margin: 0;
+    font-size: 0.85em;
+    color: #666;
+    line-height: 1.4;
+  }
+  .zotero-docs-search-empty {
+    padding: 0.7em;
+    color: #888;
+    font-size: 0.9em;
+    font-style: italic;
+  }
+  .zotero-docs-nav ul {
+    list-style: none; padding: 0; margin: 0;
+  }
+  .zotero-docs-nav ul ul {
+    padding-left: 0.9em; margin: 0.1em 0 0.3em;
+  }
+  .zotero-docs-nav li { display: block; margin: 0.15em 0; }
+  .zotero-docs-nav a {
+    color: #444; text-decoration: none; display: block;
+    padding: 0.15em 0.4em; border-radius: 3px;
+  }
+  .zotero-docs-nav a:hover { background: #f0f0f0; color: #000; }
+  .zotero-docs-nav li.active > a {
+    background: #e8eef5; color: #1a3a6e; font-weight: 600;
+  }
+  .zotero-docs-nav details {
+    margin-top: 0.5em;
+  }
+  .zotero-docs-nav > ul > li {
+    margin-top: 0.5em;
+  }
+  .zotero-docs-nav > ul > li > a,
+  .zotero-docs-nav summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.25em 0.4em;
+    font-weight: 600;
+    color: #111;
+    user-select: none;
+  }
+  .zotero-docs-nav summary::-webkit-details-marker { display: none; }
+  /* Disclosure chevron drawn as a CSS border triangle so its geometric
+     center matches the box center — rotating around the default origin
+     keeps it visually anchored (a text ▸ glyph isn't centered in its
+     em-box and drifts horizontally when rotated). */
+  .zotero-docs-nav summary::before,
+  .zotero-docs-nav > ul > li > a::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border: 4px solid transparent;
+    border-left-color: #888;
+    vertical-align: middle;
+    margin-right: 0.25em;
+    /* The triangle's apex is at the border-box center, so the default
+       transform-origin would pivot at the pointy end. Move it to the
+       visible triangle's bbox center (x=25% of the 8px-wide border box). */
+    transform-origin: 25% 50%;
+    transition: transform 0.12s ease;
+  }
+  .zotero-docs-nav > ul > li > a::before {
+    visibility: hidden;
+  }
+  .zotero-docs-nav details[open] > summary::before {
+    transform: rotate(90deg);
+  }
+
+  /* ----- Right sidebar (page TOC) ----- */
+  .zotero-docs-toc {
+    font-size: 0.85em;
+    line-height: 1.45;
+    position: sticky;
+    top: 1em;
+    max-height: calc(100vh - 2em);
+    overflow-y: auto;
+  }
+  .zotero-docs-toc-title {
+    font-size: 0.9em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #555;
+    margin: 0 0 0.5em;
+    padding-left: 0.4em;
+  }
+  .zotero-docs-page-meta {
+    margin-top: 1.5em;
+    padding: 1.2em 0.4em 0;
+    border-top: 1px solid #eee;
+    font-size: 0.85em;
+    color: #555;
+  }
+  /* No TOC above? The meta block is the only child of the aside and
+     doesn't need its separator line / top padding. */
+  .zotero-docs-page-meta:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+  .zotero-docs-modified {
+    margin-bottom: 0.6em;
+  }
+  .zotero-docs-edit {
+    display: inline-flex;
+    align-items: center;
+    color: #555;
+    text-decoration: none;
+  }
+  .zotero-docs-edit svg {
+    margin-right: 0.6em;
+  }
+  .zotero-docs-edit:hover { color: #000; }
+  .zotero-docs-toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  /* Outer ul draws the 2px guide line; nested ones just indent. The hover
+     bar (a ::before on the hovered <a>) is offset back by the cumulative
+     nested padding so it always lands on the outer guide line. */
+  .zotero-docs-toc > ul {
+    border-left: 2px solid #eee;
+  }
+  .zotero-docs-toc ul ul {
+    padding-left: 0.8em;
+  }
+  .zotero-docs-toc li { display: block; margin: 0; }
+  .zotero-docs-toc a {
+    color: #555;
+    text-decoration: none;
+    display: block;
+    padding: 0.15em 0.6em;
+    position: relative;
+  }
+  .zotero-docs-toc a:hover {
+    color: #000;
+  }
+  /* Scope to TOC entries (inside the ul) only — the Edit-on-GitHub link
+     is a sibling anchor in the same aside but shouldn't get the bar. */
+  .zotero-docs-toc ul a:hover::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #aaa;
+  }
+  .zotero-docs-toc > ul > li > a:hover::before { left: -2px; }
+  .zotero-docs-toc > ul > li > ul > li > a:hover::before { left: calc(-0.8em - 2px); }
+  .zotero-docs-toc > ul > li > ul > li > ul > li > a:hover::before { left: calc(-1.6em - 2px); }
+  .zotero-docs-toc > ul > li > ul > li > ul > li > ul > li > a:hover::before { left: calc(-2.4em - 2px); }
+</style>
+
+
+
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Lunr-based search, running off the main thread in a Web Worker so typing
+  // stays smooth while the index processes queries.
+  var input = document.getElementById('zotero-docs-search-input');
+  var resultsEl = document.getElementById('zotero-docs-search-results');
+  var SEARCH_BASE = '/support/fragments/search/';
+  var WORKER_URL = '/support/fragments/search-worker.js';
+  var URL_PREFIX = '/support/';
+  var workerReady = null;
+  var searchWorker = null;
+  var docsById = {};
+  var pageTitles = {};  // location (no anchor) → page title
+  var pendingResolvers = {};
+  var nextRequestId = 0;
+  var latestRequestId = -1;
+
+  function loadLunr() {
+    if (workerReady) return workerReady;
+    workerReady = fetch(SEARCH_BASE + 'search_index.json')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        data.docs.forEach(function(d, i) {
+          docsById[i] = d;
+          if (d.location && d.location.indexOf('#') === -1) {
+            pageTitles[d.location] = d.title;
+          }
+        });
+        return new Promise(function(resolve) {
+          searchWorker = new Worker(WORKER_URL);
+          searchWorker.onmessage = function(e) {
+            if (e.data.type === 'ready') {
+              searchWorker.onmessage = onWorkerResults;
+              resolve();
+            }
+          };
+          searchWorker.postMessage({ type: 'init', docs: data.docs });
+        });
+      });
+    return workerReady;
+  }
+
+  function onWorkerResults(e) {
+    var resolver = pendingResolvers[e.data.requestId];
+    if (resolver) {
+      delete pendingResolvers[e.data.requestId];
+      resolver(e.data);
+    }
+  }
+
+  function runSearch(rawQuery) {
+    return loadLunr().then(function() {
+      return new Promise(function(resolve) {
+        var id = nextRequestId++;
+        latestRequestId = id;
+        pendingResolvers[id] = resolve;
+        searchWorker.postMessage({
+          type: 'query',
+          query: rawQuery,
+          requestId: id
+        });
+      });
+    });
+  }
+
+  function render(results, query) {
+    if (!results.length) {
+      resultsEl.innerHTML = '<div class="zotero-docs-search-empty">No results for “' +
+        escapeHtml(query) + '”</div>';
+      resultsEl.classList.add('open');
+      return;
+    }
+    // Collapse multiple matches from the same page to a single result. For
+    // each page, keep the highest-ranked entry by default, BUT if the page-
+    // level entry's title contains a query word, prefer it — Lunr's BM25
+    // tends to rank short section anchors above the bare page for general
+    // terms, even when the page's own title is the obvious match.
+    var queryWords = query.toLowerCase().split(/\s+/).filter(Boolean);
+    function titleMatchesQuery(title) {
+      var t = (title || '').toLowerCase();
+      return queryWords.some(function(w) { return t.indexOf(w) !== -1; });
+    }
+    var byPage = {};
+    results.forEach(function(r) {
+      var pageKey = (docsById[r.ref].location || '').split('#')[0];
+      (byPage[pageKey] = byPage[pageKey] || []).push(r);
+    });
+    var seenPages = {};
+    var deduped = [];
+    results.forEach(function(r) {
+      var pageKey = (docsById[r.ref].location || '').split('#')[0];
+      if (seenPages[pageKey]) return;
+      seenPages[pageKey] = true;
+      var bare = byPage[pageKey].find(function(e) {
+        return docsById[e.ref].location.indexOf('#') === -1;
+      });
+      if (bare && titleMatchesQuery(docsById[bare.ref].title)) {
+        deduped.push(bare);
+      } else {
+        deduped.push(r);
+      }
+    });
+    var html = deduped.slice(0, 10).map(function(r) {
+      var d = docsById[r.ref];
+      var url = URL_PREFIX + d.location.replace(/^\//, '');
+      var snippet = (d.text || '').slice(0, 140);
+      var hashIdx = d.location.indexOf('#');
+      var titleHtml = escapeHtml(d.title);
+      // For section-anchor results, prepend the parent page title so the
+      // same heading text on multiple pages is distinguishable.
+      if (hashIdx !== -1) {
+        var pageKey = d.location.slice(0, hashIdx);
+        var parent = pageTitles[pageKey];
+        if (parent && parent !== d.title) {
+          titleHtml = '<span class="zotero-docs-search-context">' +
+            escapeHtml(parent) + ' ›</span> ' + titleHtml;
+        }
+      }
+      return '<article><h3><a href="' + escapeHtml(url) + '">' +
+        titleHtml + '</a></h3><p>' + escapeHtml(snippet) + '…</p></article>';
+    }).join('');
+    resultsEl.innerHTML = html;
+    resultsEl.classList.add('open');
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function(c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var debounceTimer;
+  function onInput() {
+    clearTimeout(debounceTimer);
+    var rawQuery = input.value.trim();
+    if (!rawQuery) { resultsEl.classList.remove('open'); return; }
+    debounceTimer = setTimeout(function() {
+      runSearch(rawQuery).then(function(response) {
+        // Drop stale responses if the user has typed more since
+        if (response.requestId !== latestRequestId) return;
+        render(response.results || [], rawQuery);
+      });
+    }, 120);
+  }
+  input.addEventListener('input', onInput);
+  input.addEventListener('focus', function() { if (input.value.trim()) onInput(); });
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.zotero-docs-search')) {
+      resultsEl.classList.remove('open');
+    }
+  });
+
+  function resultLinks() {
+    return Array.prototype.slice.call(resultsEl.querySelectorAll('h3 a'));
+  }
+
+  input.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowDown') {
+      var links = resultLinks();
+      if (links.length) { e.preventDefault(); links[0].focus(); }
+    } else if (e.key === 'Escape') {
+      resultsEl.classList.remove('open');
+    }
+  });
+
+  resultsEl.addEventListener('keydown', function(e) {
+    var links = resultLinks();
+    var i = links.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (i < links.length - 1) links[i + 1].focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (i > 0) {
+        links[i - 1].focus();
+      } else {
+        input.focus();
+      }
+    } else if (e.key === 'Escape') {
+      resultsEl.classList.remove('open');
+      input.focus();
+    }
+  });
+});
+</script>
+<div class="zotero-docs">
+  <nav class="zotero-docs-nav" aria-label="Documentation">
+    <div class="zotero-docs-search">
+      <input type="search" id="zotero-docs-search-input"
+             placeholder="Search documentation…" autocomplete="off">
+      <div class="zotero-docs-search-results" id="zotero-docs-search-results"></div>
+    </div>
+    <ul>
+      
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/">Home</a>
+    
+  </li>
+
+  <li class=" has-children">
+    
+      <details >
+        <summary>Getting Started</summary>
+        <ul>
+          
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/installation">Installation</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/quick_start_guide">Quick Start Guide</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/system_requirements">System Requirements</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/frequently_asked_questions">Frequently Asked Questions</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/changelog">Version History</a>
+    
+  </li>
+
+        </ul>
+      </details>
+    
+  </li>
+
+  <li class=" has-children">
+    
+      <details >
+        <summary>Adding to Your Library</summary>
+        <ul>
+          
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/adding_items_to_zotero">Adding Items</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/attaching_files">Adding Files</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/feeds">Feeds</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/retrieve_pdf_metadata">Retrieve PDF Metadata</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/moving_to_zotero">Importing from Other Tools</a>
+    
+  </li>
+
+        </ul>
+      </details>
+    
+  </li>
+
+  <li class=" has-children">
+    
+      <details >
+        <summary>Organizing & Taking Notes</summary>
+        <ul>
+          
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/collections_and_tags">Collections and Tags</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/searching">Searching</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/sorting">Sorting</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/pdf_reader">PDF Reader</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/notes">Notes</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/related">Related Items</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/duplicate_detection">Duplicate Detection</a>
+    
+  </li>
+
+        </ul>
+      </details>
+    
+  </li>
+
+  <li class=" has-children">
+    
+      <details >
+        <summary>Citations & Bibliographies</summary>
+        <ul>
+          
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/creating_bibliographies">Creating Bibliographies</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/word_processor_integration">Word Processor Integration</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/styles">Citation Styles</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/reports">Reports</a>
+    
+  </li>
+
+        </ul>
+      </details>
+    
+  </li>
+
+  <li class=" has-children">
+    
+      <details >
+        <summary>Syncing & Collaboration</summary>
+        <ul>
+          
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/sync">Data and File Syncing</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/groups">Groups</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/my_publications">My Publications</a>
+    
+  </li>
+
+        </ul>
+      </details>
+    
+  </li>
+
+  <li class=" has-children">
+    
+      <details >
+        <summary>Preferences</summary>
+        <ul>
+          
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/preferences">Preferences</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/connector_preferences">Connector Preferences</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/supported_languages">Languages</a>
+    
+  </li>
+
+        </ul>
+      </details>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/kb">Knowledge Base</a>
+    
+  </li>
+
+  <li class=" has-children">
+    
+      <details >
+        <summary>Troubleshooting</summary>
+        <ul>
+          
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/getting_help">Getting Help</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/zotero_data">Library Data Issues</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/troubleshooting_translator_issues">Web Saving Issues</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/word_processor_plugin_troubleshooting">Word Processor Plugin Issues</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/kb/changes_not_syncing">Data Sync Issues</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/kb/files_not_syncing">File Sync Issues</a>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/kb/file_handling_issues">File Handling Issues</a>
+    
+  </li>
+
+        </ul>
+      </details>
+    
+  </li>
+
+  <li class="">
+    
+      
+      
+      
+      <a href="/support/dev">Developers</a>
+    
+  </li>
+
+    </ul>
+  </nav>
+  <article class="zotero-docs-content">
+    <h1 id="zotero_10_for_developers">Zotero 10 for Developers<a class="headerlink" href="#zotero_10_for_developers" title="Permanent link">#</a></h1>
+<p><a href="https://www.zotero.org/blog/zotero-10/">Zotero 10</a> includes changes to internal APIs and data storage that may require updates to your plugin. This page covers the changes most likely to affect plugins. New user-facing features are covered in the linked blog post and aren’t repeated here.</p>
+<p>Zotero 10 uses the same Firefox 140 ESR base as Zotero 9, so there are no changes to the Mozilla platform itself.</p>
+<p>If you have questions about any of these changes, please post to <a href="https://groups.google.com/g/zotero-dev">zotero-dev</a>.</p>
+<p>For previous changes, see <a href="/support/dev/zotero_9_for_developers">Zotero 9 for Developers</a>.</p>
+<h2 id="updating_plugin_compatibility">Updating plugin compatibility<a class="headerlink" href="#updating_plugin_compatibility" title="Permanent link">#</a></h2>
+<p>After confirming that your plugin is compatible, update <code>strict_max_version</code> in your manifest.json to <code>10.0.*</code>. If no changes are required, you can simply update <code>strict_max_version</code> in your plugin’s update manifest without releasing a new version.</p>
+<h2 id="multiple_selection_in_the_collections_list">Multiple selection in the collections list<a class="headerlink" href="#multiple_selection_in_the_collections_list" title="Permanent link">#</a></h2>
+<p>Zotero 10 allows multiple collections, searches, libraries, and other rows to be selected at once, which changes several APIs that previously assumed a single selected row.</p>
+<h3 id="singular_selection_getters">Singular selection getters<a class="headerlink" href="#singular_selection_getters" title="Permanent link">#</a></h3>
+<p>Singular selection getters now throw, with an error message naming the replacement, so that plugins don’t silently try to operate on one arbitrary row of a multi-row selection:</p>
+<table>
+<thead>
+<tr>
+<th>Removed</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ZoteroPane.getCollectionTreeRow()</code></td>
+<td><code>ZoteroPane.getCollectionTreeRows()</code></td>
+</tr>
+<tr>
+<td><code>ZoteroPane.getSelectedLibraryID()</code></td>
+<td><code>ZoteroPane.getSelectedLibraryIDs()</code> (new)</td>
+</tr>
+<tr>
+<td><code>ZoteroPane.getSelectedCollection()</code></td>
+<td><code>ZoteroPane.getSelectedCollections()</code></td>
+</tr>
+<tr>
+<td><code>ZoteroPane.getSelectedSavedSearch()</code></td>
+<td><code>ZoteroPane.getSelectedSavedSearches()</code></td>
+</tr>
+<tr>
+<td><code>ZoteroPane.getSelectedGroup()</code></td>
+<td>filter <code>ZoteroPane.getCollectionTreeRows()</code> by <code>isGroup()</code></td>
+</tr>
+<tr>
+<td><code>CollectionTree#getSelectedLibraryID()</code></td>
+<td><code>CollectionTree#getSelectedLibraryIDs()</code> (new)</td>
+</tr>
+<tr>
+<td><code>CollectionTree#getSelectedCollection()</code></td>
+<td><code>CollectionTree#getSelectedCollections()</code></td>
+</tr>
+<tr>
+<td><code>CollectionTree#getSelectedSearch()</code></td>
+<td><code>CollectionTree#getSelectedSearches()</code></td>
+</tr>
+<tr>
+<td><code>CollectionTree#getSelectedGroup()</code></td>
+<td>filter <code>CollectionTree#getSelectedRows()</code> by <code>isGroup()</code></td>
+</tr>
+</tbody>
+</table>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Zotero 9</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">collection</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ZoteroPane</span><span class="p">.</span><span class="nx">getSelectedCollection</span><span class="p">();</span>
+
+<span class="c1">// Zotero 10</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">collections</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ZoteroPane</span><span class="p">.</span><span class="nx">getSelectedCollections</span><span class="p">();</span>
+</code></pre></div>
+
+<p>The plural getters return arrays and are safe to call with any selection. Note that collections and saved searches can now be selected together, so don’t assume that a selected row that isn’t a library is a collection.</p>
+<h3 id="items_list_view_mode">Items list view mode<a class="headerlink" href="#items_list_view_mode" title="Permanent link">#</a></h3>
+<p><code>ItemTree#collectionTreeRow</code> no longer exists. If your plugin used it to check what kind of view the items list is showing, use the new <code>viewMode</code> property, a string derived from the whole selection:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// Zotero 9</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ZoteroPane</span><span class="p">.</span><span class="nx">itemsView</span><span class="p">.</span><span class="nx">collectionTreeRow</span><span class="p">.</span><span class="nx">isTrash</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// Zotero 10</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">ZoteroPane</span><span class="p">.</span><span class="nx">itemsView</span><span class="p">.</span><span class="nx">viewMode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s1">&#39;trash&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>Library roots, collections, and saved searches all produce a <code>viewMode</code> of <code>'default'</code> — they differ in what they contain, not in how the view behaves. Special views produce their row type (e.g., <code>'trash'</code>, <code>'duplicates'</code>, <code>'unfiled'</code>, <code>'feed'</code>).</p>
+<p>If you need the actual selected rows, use <code>ZoteroPane.itemsView.collectionTreeRows</code>, an array in selection order.</p>
+<h3 id="menu_contexts">Menu contexts<a class="headerlink" href="#menu_contexts" title="Permanent link">#</a></h3>
+<p>If your plugin registers menus with <code>Zotero.MenuManager</code>, note that the <code>collectionTreeRow</code> property of the <code>main/library/collection</code> and <code>main/library/item</code> contexts throws when read. Use <code>collectionTreeRows</code>, which contains the full selection.</p>
+<h3 id="library_headers_in_the_items_list">Library headers in the items list<a class="headerlink" href="#library_headers_in_the_items_list" title="Permanent link">#</a></h3>
+<p>When more than one collection row is selected, the items list contains library header and spacer rows in addition to item rows. If your plugin walks the list via <code>getRow()</code> or <code>_rows</code>, check <code>row.isObjectRow</code> before treating a row as an item. <code>getSortedItems()</code> already filters these rows out.</p>
+<h2 id="search_changes">Search changes<a class="headerlink" href="#search_changes" title="Permanent link">#</a></h2>
+<h3 id="search_api">Search API<a class="headerlink" href="#search_api" title="Permanent link">#</a></h3>
+<ul>
+<li>Searches can now express <a href="https://forums.zotero.org/discussion/132515/available-for-beta-testing-more-advanced-advanced-search">much more complicated logic</a> using condition groups. Wrap conditions in <code>groupStart</code>/<code>groupEnd</code> conditions with a <code>joinMode</code>. Use <code>resultLevel</code> to specify what the search returns (<code>item</code>, <code>attachment</code>, <code>note</code>, or <code>annotation</code>) or, within a group, the level at which the group’s conditions match (e.g., ‘items that have a single annotation matching these conditions’).</li>
+<li><code>Zotero.Search#addCondition()</code> throws if the legacy <code>required</code> parameter is truthy. Use a condition group instead.</li>
+<li>The <code>fulltextWord</code> condition was removed. Use <code>fulltextContent</code>, which is now backed by a real full-text index and is fast enough for general use.</li>
+<li>The <code>childNote</code> condition is deprecated; saved searches containing it are automatically migrated to <code>note</code> with a <code>resultLevel</code> set to <code>item</code>.</li>
+<li>New conditions and operators are available (annotation properties, item/tag counts, <code>isEmpty</code>/<code>isNotEmpty</code>, and more).</li>
+</ul>
+<h3 id="advanced_search_window">Advanced Search window<a class="headerlink" href="#advanced_search_window" title="Permanent link">#</a></h3>
+<p>Advanced Search moved into the main window, and <code>chrome://zotero/content/advancedSearch.xhtml</code> no longer exists.</p>
+<h3 id="full-text_search">Full-text search<a class="headerlink" href="#full-text_search" title="Permanent link">#</a></h3>
+<p>Full-text content search was rewritten on SQLite FTS5. The <code>fulltextWords</code> and <code>fulltextItemWords</code> tables were dropped from zotero.sqlite; the content and note indexes live in a separate database attached as <code>ftindex</code>. Various <code>Zotero.FullText</code> methods were removed or replaced.</p>
+<h2 id="undoredo">Undo/redo<a class="headerlink" href="#undoredo" title="Permanent link">#</a></h2>
+<p>Zotero 10 supports undo/redo for modifications to existing objects — creating or permanently deleting an object isn’t undoable (trashing is, since it just sets the object’s <code>deleted</code> flag). To make a user-initiated change from your plugin undoable, pass an action label when saving:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">await</span><span class="w"> </span><span class="nx">item</span><span class="p">.</span><span class="nx">saveTx</span><span class="p">({</span>
+<span class="w">    </span><span class="nx">undoAction</span><span class="o">:</span><span class="w"> </span><span class="s1">&#39;undo-action-edit-metadata&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="nx">undoActionArgs</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">count</span><span class="o">:</span><span class="w"> </span><span class="mf">1</span><span class="w"> </span><span class="p">}</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<p><code>undoAction</code> is a Fluent message ID providing the “Undo/Redo <action>” menu labels. <code>undoActionArgs</code> is only needed when the message takes variables — most of Zotero’s built-in <code>undo-action-*</code> strings vary by <code>$count</code>, as above, but a string without variables needs no args. To use a string from your plugin’s FTL file, add it to Zotero’s string bundle with <code>Zotero.ftl.addResourceIds(['my-plugin.ftl'])</code> (and remove it with <code>removeResourceIds()</code> on shutdown) — undo labels are formatted via <code>Zotero.ftl</code>, not window l10n.</p>
+<p>If you save multiple objects in your own transaction, call <code>Zotero.UndoHistory.stageAction(action, args)</code> inside the transaction instead: each save inside the transaction records its changes automatically; <code>stageAction()</code> adds the label that makes them land on the undo stack as a single step at commit. Saves without an action label aren’t added to the undo stack.</p>
+<h2 id="local_http_server_and_local_api">Local HTTP server and local API<a class="headerlink" href="#local_http_server_and_local_api" title="Permanent link">#</a></h2>
+<p>If your plugin or an external tool talks to Zotero’s local HTTP server (port 23119), several security hardening changes may affect it:</p>
+<ul>
+<li>Requests must send a <code>Host</code> header of <code>localhost</code>, <code>127.0.0.1</code>, or <code>[::1]</code>; anything else gets a 400.</li>
+<li>Requests that look like they come from a browser — a <code>User-Agent</code> starting with <code>Mozilla/</code> or any <code>Origin</code> header — are dropped without a response unless they send a <code>Zotero-Allowed-Request</code> header or come from the connector. This check previously applied only to CORS-simple content types, so, e.g., a JSON POST that worked before may now be rejected — add the <code>Zotero-Allowed-Request</code> header. Custom endpoints can opt out with <code>allowRequestsFromUnsafeWebContent = true</code>.</li>
+</ul>
+<p>The local API (<code>/api/</code>) now supports <a href="https://www.zotero.org/support/dev/web_api/v3/write_requests">write requests</a>. Every response includes a <code>Zotero-Server-ID</code> header with a stable ID identifying the Zotero instance. Cache it and pass it back in a <code>Zotero-Server-ID</code> request header to confirm you’re still talking to the same instance — optional on reads, required on writes. If the ID changes, discard or reconcile any locally cached data: object versions from one instance have no relation to versions from another instance or from the web API.</p>
+<p>Version fields in local API responses — object JSON, <code>format=versions</code>, <code>since=</code> filtering, and <code>Last-Modified-Version</code> — now report a new local version rather than the synced version, which didn’t reflect local changes and was 0 for unsynced objects.</p>
+<h2 id="item_data_validation">Item data validation<a class="headerlink" href="#item_data_validation" title="Permanent link">#</a></h2>
+<p>Two operations that previously corrupted data now throw:</p>
+<ul>
+<li><code>item.setType()</code> and <code>item.setField('itemTypeID')</code> throw when converting a regular item to or from an attachment, note, or annotation.</li>
+<li>The <code>attachmentFilename</code>/<code>attachmentPath</code> setters throw if a stored-file path contains a slash. Stored-file paths must be a bare filename after the <code>storage:</code> prefix. A schema update strips full paths written by older third-party tools.</li>
+</ul>
+<h2 id="database_changes">Database changes<a class="headerlink" href="#database_changes" title="Permanent link">#</a></h2>
+<ul>
+<li><strong>WAL mode is enabled</strong>. If your plugin or external tool reads zotero.sqlite directly (which it probably shouldn’t — use the <a href="/support/dev/web_api/v3/local_api">local API</a> instead!), it must account for the <code>-wal</code> and <code>-shm</code> files — copying the main database file alone can produce a stale or inconsistent snapshot.</li>
+<li>Several tables gained accent-normalized shadow columns (e.g., <code>nameNormalized</code> on <code>tags</code>) to support accent-insensitive search.</li>
+<li>New APIs for plugins with their own databases: <code>Zotero.DB.loadExtension()</code> loads a bundled SQLite extension (e.g., FTS5); <code>Zotero.DB.onIdle()</code> registers a callback for Zotero’s idle-maintenance window; and <code>Zotero.DB.addCorruptionHandler()</code> lets code with an attached database rebuild it when it’s the source of a corruption error.</li>
+</ul>
+<h2 id="items_list_refactor">Items list refactor<a class="headerlink" href="#items_list_refactor" title="Permanent link">#</a></h2>
+<p>The <code>ItemTree</code> class was split into several classes: <code>ItemTree</code> handles the virtualized table and columns, <code>ItemTreeRow</code> subclasses handle row data and rendering, and <code>CollectionViewItemTree</code> renders the items belonging to a collection tree selection.</p>
+<p><code>ZoteroPane.itemsView</code> is a <code>CollectionViewItemTree</code>, and most methods plugins use — <code>getSelectedItems()</code>, <code>selectItems()</code>, <code>getSortedItems()</code>, <code>refresh()</code> — work as before. But some methods moved from <code>ItemTree</code> to <code>CollectionViewItemTree</code> (e.g., <code>deleteSelection()</code>, <code>changeCollectionTreeRow()</code>), so if your plugin creates its own tree with <code>ItemTree.init()</code>, check that the methods you call still exist on the class you’re instantiating.</p>
+<h2 id="cookie_management">Cookie management<a class="headerlink" href="#cookie_management" title="Permanent link">#</a></h2>
+<p><code>Zotero.CookieSandbox</code> no longer exists. If your plugin used it to isolate cookies for HTTP requests, use <code>Zotero.HTTP.newCookieContext()</code>, which creates an isolated cookie jar backed by a Mozilla <code>userContextId</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="kd">let</span><span class="w"> </span><span class="nx">cookieContext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">Zotero</span><span class="p">.</span><span class="nx">HTTP</span><span class="p">.</span><span class="nx">newCookieContext</span><span class="p">();</span>
+<span class="k">await</span><span class="w"> </span><span class="nx">Zotero</span><span class="p">.</span><span class="nx">HTTP</span><span class="p">.</span><span class="nx">request</span><span class="p">(</span><span class="s1">&#39;GET&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">url</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">userContextId</span><span class="o">:</span><span class="w"> </span><span class="nx">cookieContext</span><span class="p">.</span><span class="nx">id</span><span class="w"> </span><span class="p">});</span>
+<span class="kd">let</span><span class="w"> </span><span class="nx">cookies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">cookieContext</span><span class="p">.</span><span class="nx">getCookies</span><span class="p">(</span><span class="s1">&#39;example.com&#39;</span><span class="p">);</span>
+<span class="c1">// Remove the context&#39;s cookies when finished</span>
+<span class="nx">cookieContext</span><span class="p">.</span><span class="nx">dispose</span><span class="p">();</span>
+</code></pre></div>
+
+<p><code>translate.setCookieSandbox()</code> still exists but now takes the context’s numeric ID. <code>Zotero.Utilities.Internal.getFileFromDocument()</code> and <code>saveURI()</code> no longer accept a <code>cookieSandbox</code> parameter, and <code>Zotero.HTTP.doGet()</code>’s fourth argument is ignored.</p>
+<h2 id="localization">Localization<a class="headerlink" href="#localization" title="Permanent link">#</a></h2>
+<p>Plugin FTL registration was reworked. All plugins’ strings are consolidated into a single localization source with proper per-locale fallback: for each Zotero locale your plugin doesn’t ship, the closest available locale (same language, then en-US, then first available) is used. Among other things, this fixes plugins that ship only a non-English locale showing that locale for all users, and competing registrations across plugins causing strings to fail to resolve.</p>
+<h2 id="other_changes">Other changes<a class="headerlink" href="#other_changes" title="Permanent link">#</a></h2>
+<ul>
+<li><code>Zotero.HTTP.download()</code> was rewritten to stream via <code>fetch()</code> and now returns a <code>Response</code> object.</li>
+<li>Plugin <code>prefs.js</code> files are now loaded with the script cache disabled, so changes to default prefs take effect after a plugin update rather than requiring an app restart.</li>
+<li><code>Zotero.MenuManager</code> now correctly removes a plugin’s menu DOM elements when the plugin shuts down.</li>
+</ul>
+  </article>
+  
+  
+  
+  
+  
+    <aside class="zotero-docs-toc">
+      
+      <div class="zotero-docs-toc-title">On this page</div>
+      <ul>
+        
+  <li>
+    <a href="#zotero_10_for_developers">Zotero 10 for Developers</a>
+    
+      <ul>
+        
+  <li>
+    <a href="#updating_plugin_compatibility">Updating plugin compatibility</a>
+    
+  </li>
+
+  <li>
+    <a href="#multiple_selection_in_the_collections_list">Multiple selection in the collections list</a>
+    
+      <ul>
+        
+  <li>
+    <a href="#singular_selection_getters">Singular selection getters</a>
+    
+  </li>
+
+  <li>
+    <a href="#items_list_view_mode">Items list view mode</a>
+    
+  </li>
+
+  <li>
+    <a href="#menu_contexts">Menu contexts</a>
+    
+  </li>
+
+  <li>
+    <a href="#library_headers_in_the_items_list">Library headers in the items list</a>
+    
+  </li>
+
+      </ul>
+    
+  </li>
+
+  <li>
+    <a href="#search_changes">Search changes</a>
+    
+      <ul>
+        
+  <li>
+    <a href="#search_api">Search API</a>
+    
+  </li>
+
+  <li>
+    <a href="#advanced_search_window">Advanced Search window</a>
+    
+  </li>
+
+  <li>
+    <a href="#full-text_search">Full-text search</a>
+    
+  </li>
+
+      </ul>
+    
+  </li>
+
+  <li>
+    <a href="#undoredo">Undo/redo</a>
+    
+  </li>
+
+  <li>
+    <a href="#local_http_server_and_local_api">Local HTTP server and local API</a>
+    
+  </li>
+
+  <li>
+    <a href="#item_data_validation">Item data validation</a>
+    
+  </li>
+
+  <li>
+    <a href="#database_changes">Database changes</a>
+    
+  </li>
+
+  <li>
+    <a href="#items_list_refactor">Items list refactor</a>
+    
+  </li>
+
+  <li>
+    <a href="#cookie_management">Cookie management</a>
+    
+  </li>
+
+  <li>
+    <a href="#localization">Localization</a>
+    
+  </li>
+
+  <li>
+    <a href="#other_changes">Other changes</a>
+    
+  </li>
+
+      </ul>
+    
+  </li>
+
+      </ul>
+      
+      
+      <div class="zotero-docs-page-meta">
+        
+          <div class="zotero-docs-modified">Last updated 2026-08-20</div>
+        
+        
+          <a class="zotero-docs-edit" href="https://github.com/zotero/zotero-docs/edit/main/content/dev/zotero_10_for_developers.md">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064L11.189 6.25Zm2.95-2.12-1.086-1.086a.25.25 0 0 0-.354 0l-1.012 1.012 1.44 1.44 1.012-1.013a.25.25 0 0 0 0-.353Z"/></svg>Edit on GitHub
+          </a>
+        
+      </div>
+      
+    </aside>
+  
+  
+</div>  </div>
+</main>
+
+            <footer class="main-footer">
+				<div class="container">
+					<nav>
+						<ul class="footer-nav">
+							<li class="nav-item"><a href="https://www.zotero.org/support/" class="nav-link">Documentation</a></li>
+							<li class="nav-item"><a href="https://forums.zotero.org/" class="nav-link">Forums</a></li>
+							<li class="nav-item"><a href="https://www.zotero.org/blog/" class="nav-link">Blog</a></li>
+							<li class="nav-item"><a href="https://www.zotero.org/support/privacy" class="nav-link">Privacy</a></li>
+							<li class="nav-item"><a href="https://www.zotero.org/support/terms/terms_of_service" class="nav-link">Terms of Service</a></li>
+							<li class="nav-item"><a href="https://www.zotero.org/getinvolved/" class="nav-link">Get Involved</a></li>
+							<li class="nav-item"><a href="https://www.zotero.org/support/dev/start" class="nav-link">Developers</a></li>
+							<li class="nav-item"><a href="https://www.zotero.org/jobs" class="nav-link">Jobs</a></li>
+						</ul>
+						<ul class="social-nav">
+							<li class="nav-item follow-us">Follow us</li>
+							<li class="nav-item mastodon"><a href="https://fosstodon.org/@zotero/"><img alt="Mastodon icon" width='24px' src="/static/images/icons/mastodon-logo-white.svg"></a></li>
+						</ul>
+					</nav>
+					<div class="credits">
+						<p class="about">Zotero is a project of <a href="http://digitalscholar.org/">Digital Scholar</a>, a nonprofit organization dedicated to the development of software and services for researchers and cultural heritage institutions, and is developed by a <a href="/support/credits_and_acknowledgments">global community</a>.</p>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</body>
+</html>

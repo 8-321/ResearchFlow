@@ -1,0 +1,125 @@
+GROBID Documentation 
+ Skip to content 
+ GROBID Documentation 
+ Home 
+ Initializing search 
+ GitHub 
+ GROBID Documentation 
+ GitHub 
+ Home Home Table of contents 
+ Getting Started 
+ Upgrading 
+ User Guide 
+ About 
+ Developer Guide 
+ Annotation Guidelines 
+ Benchmarking 
+ Archive 
+ Getting Started Getting Started 
+ Quick start 
+ Run with Docker 
+ Troubleshooting and FAQ 
+ Upgrading Upgrading 
+ Upgrade guide 
+ User Guide User Guide 
+ Using the REST API 
+ Understanding the output (TEI) 
+ PDF coordinates 
+ Configuration 
+ Consolidation service 
+ Specialized processes 
+ Monitoring with Prometheus 
+ About About 
+ Introduction 
+ How GROBID works 
+ Benchmarks 
+ References 
+ Licence 
+ Community 
+ Developer Guide Developer Guide 
+ Build from source 
+ Training and evaluating models 
+ Annotating with the PDF-TEI Editor 
+ End-to-end evaluation 
+ Deep Learning models 
+ Developer notes 
+ Recompiling CRF libraries 
+ Annotation Guidelines Annotation Guidelines 
+ General principles 
+ Segmentation model 
+ Fulltext model 
+ Header model 
+ Bibliographical references 
+ Affiliation-address model 
+ Date model 
+ Benchmarking Benchmarking 
+ Benchmarks 
+ PubMed Central 
+ bioRxiv 
+ PLOS 
+ eLife 
+ Model comparison 
+ Archive Archive 
+ Batch mode (deprecated) 
+ Java library (deprecated) 
+ Table of contents 
+ Getting Started 
+ Upgrading 
+ User Guide 
+ About 
+ Developer Guide 
+ Annotation Guidelines 
+ Benchmarking 
+ Archive 
+ GROBID Documentation 
+ Getting Started 
+ New to GROBID? Start here to get up and running quickly. 
+ Quick start — install and launch GROBID in minutes 
+ Run with Docker — the easiest way to deploy GROBID 
+ Troubleshooting and FAQ — common issues and solutions 
+ Upgrading 
+ Upgrade guide — what to know when moving between major GROBID versions 
+ User Guide 
+ Everything you need to use GROBID once it's running. 
+ Using the REST API — endpoints, parameters, and client libraries 
+ Understanding the output (TEI) — structure of the TEI XML results 
+ PDF coordinates — extracting bounding boxes for structures in the original PDF 
+ Configuration — tuning GROBID for your use case 
+ Consolidation service — linking extracted references to external metadata 
+ Specialized processes — patents, medical, and other domain-specific workflows 
+ About 
+ Introduction — what GROBID is and what it does 
+ How GROBID works — architecture and processing pipeline 
+ Benchmarks — evaluation methodology and overview of results 
+ References — publications about GROBID 
+ License 
+ Community — mailing list, Discord, and how to get involved 
+ Developer Guide 
+ Building, training, and extending GROBID. 
+ Build from source — set up a development environment 
+ Training and evaluating models — retrain or fine-tune GROBID models 
+ End-to-end evaluation — evaluate full pipeline performance 
+ Deep Learning models — using DL models instead of default CRF 
+ Developer notes — internal conventions and tips for contributors 
+ Recompiling CRF libraries — rebuilding native CRF dependencies 
+ Annotation Guidelines 
+ Guidelines for annotating training data. 
+ General principles 
+ Segmentation model 
+ Fulltext model 
+ Header model 
+ Bibliographical references 
+ Affiliation-address model 
+ Date model 
+ Benchmarking 
+ Detailed evaluation results on specific datasets. 
+ PubMed Central 
+ bioRxiv 
+ PLOS 
+ eLife 
+ Model comparison 
+ Archive 
+ Deprecated features kept for reference. 
+ Batch mode (deprecated) 
+ Java library (deprecated) 
+ Made with Material for MkDocs

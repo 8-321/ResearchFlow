@@ -1,0 +1,76 @@
+Plugins for Zotero | Zotero Documentation 
+ Zotero 
+ Groups 
+ Documentation 
+ Forums 
+ Get Involved 
+ Log In 
+ Sign Up 
+ Upgrade Storage 
+ Groups 
+ Documentation 
+ Forums 
+ Get Involved 
+ Log In 
+ Upgrade Storage 
+ Home 
+ Getting Started 
+ Installation 
+ Quick Start Guide 
+ System Requirements 
+ Frequently Asked Questions 
+ Version History 
+ Adding to Your Library 
+ Adding Items 
+ Adding Files 
+ Feeds 
+ Retrieve PDF Metadata 
+ Importing from Other Tools 
+ Organizing & Taking Notes 
+ Collections and Tags 
+ Searching 
+ Sorting 
+ PDF Reader 
+ Notes 
+ Related Items 
+ Duplicate Detection 
+ Citations & Bibliographies 
+ Creating Bibliographies 
+ Word Processor Integration 
+ Citation Styles 
+ Reports 
+ Syncing & Collaboration 
+ Data and File Syncing 
+ Groups 
+ My Publications 
+ Preferences 
+ Preferences 
+ Connector Preferences 
+ Languages 
+ Knowledge Base 
+ Troubleshooting 
+ Getting Help 
+ Library Data Issues 
+ Web Saving Issues 
+ Word Processor Plugin Issues 
+ Data Sync Issues 
+ File Sync Issues 
+ File Handling Issues 
+ Developers 
+ Plugins for Zotero # 
+ An active community of Zotero users has developed plugins to provide enhancements, new features, and interfaces with other programs. 
+ We don’t currently provide a list of available plugins, but most plugins are announced and discussed in the Zotero Forums . An official plugin directory is planned. 
+ To install a plugin in Zotero, download its .xpi file to your computer. Then, in Zotero, go to “Tools → Plugins” and drag the .xpi onto the Plugins window. 
+ Be aware that plugins have full access to your Zotero and your computer. You should only install plugins from developers you trust. 
+ Note: Word processor plugins for Word, LibreOffice, and Google Docs are bundled with Zotero. Extensions for Firefox, Chrome, and Edge are available from the download page . 
+ Last updated 2026-05-05 Edit on GitHub 
+ Documentation 
+ Forums 
+ Blog 
+ Privacy 
+ Terms of Service 
+ Get Involved 
+ Developers 
+ Jobs 
+ Follow us 
+ Zotero is a project of Digital Scholar , a nonprofit organization dedicated to the development of software and services for researchers and cultural heritage institutions, and is developed by a global community .

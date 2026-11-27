@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-11-27T05:30:20.441Z",
+  "plan_url": "http://127.0.0.1:8788/#/plans/pln_4ed1b39105954297",
+  "plan_id": "pln_4ed1b39105954297",
+  "health": {
+    "status": "ok",
+    "app_version": "0.1.0",
+    "phase": "1",
+    "time": "2026-11-27T13:30:20+08:00",
+    "db": {
+      "ok": true
+    },
+    "bind": {
+      "host": "127.0.0.1",
+      "loopback_only": true
+    },
+    "connectors": {
+      "enabled": false,
+      "mode": "disabled_in_phase1"
+    },
+    "parse_rule_version": "rules-2026.11.27"
+  },
+  "plan": {
+    "status": "confirmed",
+    "revision": 1,
+    "warnings": [],
+    "concept_groups": [
+      "纤维素",
+      "摩擦纳米发电机"
+    ],
+    "term_count": 9,
+    "filters": [
+      "发表时间：近5年（2022–2026，含当年）",
+      "文献类型：综述",
+      "语言：英文"
+    ],
+    "providers": [
+      "OpenAlex",
+      "Crossref"
+    ],
+    "authorization_denies_download": true
+  },
+  "run": {
+    "run_id": "run_815daf7c163540f1",
+    "plan_id": "pln_4ed1b39105954297",
+    "plan_revision": 1,
+    "confirmed_at": "2026-11-27T13:30:19+08:00",
+    "status": "queued",
+    "execution_mode": "disabled_in_phase1",
+    "connector_calls": 0,
+    "note": "Phase 1：连接器未启用，未发起任何外部请求；Phase 2 接入后由任务队列执行。",
+    "created_at": "2026-11-27T13:30:19+08:00"
+  },
+  "console_errors": [],
+  "screenshots": [
+    "01-new-plan.png",
+    "02-new-plan-filled.png",
+    "03-plan-preview.png",
+    "04-confirm-dialog.png",
+    "05-confirmed-run.png",
+    "06-mobile-new-plan.png",
+    "07-mobile-preview.png",
+    "08-mobile-preview-viewport.png"
+  ]
+}

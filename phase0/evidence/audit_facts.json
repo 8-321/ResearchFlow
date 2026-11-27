@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0",
+  "audited_at": "2026-11-27T00:06:00+08:00",
+  "scope": "PRD 2.1 Phase 0 only; read-only audit; no Zotero writes, installs, PDF downloads, or PDF modifications",
+  "host": {
+    "os": "Microsoft Windows 11 家庭版 中文版",
+    "version": "10.0.26200",
+    "build": "26200",
+    "architecture": "64-bit",
+    "cpu": "Intel(R) Core(TM) 7 240H",
+    "cores": 10,
+    "logical_processors": 16,
+    "powershell": "7.6.6",
+    "user": "KE\\34137",
+    "is_admin": false
+  },
+  "storage": [
+    {
+      "drive": "C",
+      "label": "OS",
+      "total_gb": 543.2,
+      "free_gb": 277.5
+    },
+    {
+      "drive": "D",
+      "label": "新加卷",
+      "total_gb": 250.0,
+      "free_gb": 51.4
+    },
+    {
+      "drive": "E",
+      "label": "新加卷",
+      "total_gb": 130.0,
+      "free_gb": 50.0
+    }
+  ],
+  "network": {
+    "proxy_listener": "127.0.0.1:7897",
+    "proxy_process": "verge-mihomo",
+    "http_proxy_env": "empty",
+    "https_proxy_env": "empty",
+    "probe": [
+      {
+        "provider": "OpenAlex",
+        "direct_http": 200,
+        "proxy_http": 200
+      },
+      {
+        "provider": "Crossref",
+        "direct_http": 200,
+        "proxy_http": 200
+      },
+      {
+        "provider": "Semantic Scholar",
+        "direct_http": 200,
+        "proxy_http": 200
+      },
+      {
+        "provider": "CORE",
+        "direct_http": 301,
+        "proxy_http": 301,
+        "note": "301 redirect; followed request with proxy returned 200 JSON"
+      }
+    ]
+  },
+  "zotero": {
+    "install_dir": "D:\\software\\zotero",
+    "exe_file_version": "10.0.8",
+    "exe_product_version": "10.0.8",
+    "profile": "C:\\Users\\34137\\AppData\\Roaming\\Zotero\\Zotero\\Profiles\\mp75k5z1.default",
+    "data_dir": "E:\\Zotero",
+    "use_data_dir": true,
+    "local_api_enabled": true,
+    "local_api_url": "http://localhost:23119/api/",
+    "local_api_probe_http": 200,
+    "zotero_api_version": "3",
+    "zotero_schema_version": "44",
+    "local_api_total_items": 2660,
+    "local_api_collections": 30,
+    "local_api_journal_articles": 317,
+    "local_api_theses": 96,
+    "local_api_attachments": 162,
+    "local_api_annotations": 1899,
+    "local_api_write_tested": false,
+    "local_api_keys_file_present": true,
+    "local_api_keys_file_read": false,
+    "db_direct_read": "locked while Zotero running",
+    "db_counts_immutable_snapshot": {
+      "items": 2779,
+      "deleted_items": 33,
+      "collections": 45,
+      "attachments": 191,
+      "annotations": 1593,
+      "tags": 215
+    },
+    "storage": {
+      "pdf_files": 81,
+      "pdf_gb": 0.96,
+      "all_files": 362,
+      "all_gb": 0.99,
+      "storage_dirs": 136
+    },
+    "attachment_path_snapshot": {
+      "stored": 83,
+      "att_uri": 25,
+      "absolute": 53,
+      "null": 30,
+      "missing_absolute": 38
+    },
+    "plugin_count": 12,
+    "scihub_plugin_active": true,
+    "registry_versions_seen": [
+      "10.0.6",
+      "10.0.8"
+    ]
+  },
+  "toolchain": {
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "pnpm": "12.5.1",
+    "uv": "0.12.17",
+    "default_python": "C:\\Users\\34137\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe (Store shim; not used for audit)",
+    "uv_pythons": [
+      "3.11.16",
+      "3.12.14",
+      "3.14.9"
+    ],
+    "java": "not found",
+    "docker": "not found",
+    "wsl": "wsl.exe present; no Linux distribution (exit 50)",
+    "git": "C:\\Users\\34137\\AppData\\Local\\hermes\\git\\cmd\\git.exe",
+    "tesseract": {
+      "path": "D:\\software\\Tesseract-OCR\\tesseract.exe",
+      "version": "5.2.0.20220712",
+      "langs": [
+        "chi_sim",
+        "eng",
+        "osd"
+      ]
+    },
+    "poppler": {
+      "path": "D:\\software\\poppler\\bin",
+      "version": "22.04.0",
+      "tools": [
+        "pdftotext",
+        "pdftoppm",
+        "pdfinfo"
+      ],
+      "on_path": false
+    },
+    "pdf_readers": [
+      "Zotero built-in reader",
+      "Microsoft Edge 158.0.4370.33",
+      "Google Chrome 158.0.8127.37",
+      "WPS Office 12.1.0.29670"
+    ],
+    "chinese_fonts": [
+      "Microsoft YaHei",
+      "SimSun",
+      "SimHei",
+      "KaiTi",
+      "DengXian",
+      "Noto Sans SC",
+      "Noto Serif SC"
+    ]
+  },
+  "pdf_translation": {
+    "pdf2zh_next_cli": "C:\\Users\\34137\\.local\\bin\\pdf2zh_next.exe",
+    "pdf2zh_next_cli_exists": true,
+    "pdf2zh_next_venv": "D:\\software\\zotero-pdf2zh\\server\\zotero-pdf2zh-next-venv",
+    "pdf2zh_next_python": "3.12.14",
+    "pdf2zh_next": "2.10.2",
+    "babeldoc": "0.7.1",
+    "pymupdf": "1.28.2",
+    "gradio": "5.35.0",
+    "server_default_port": 8890,
+    "server_port_listening": false,
+    "gui_port_7860_listening": false,
+    "existing_output_dir": "D:\\software\\pdf2zh_out",
+    "existing_output_example": "1-s2.0-S266714172400123X-main.zh.dual.pdf",
+    "zotero_pdf2zh_plugin": "4.1.8",
+    "zotero_pdf2zh_plugin_active": true
+  },
+  "custom_modifications": [
+    {
+      "path": "D:\\software\\zotero\\defaults\\pref\\autoconfig.js",
+      "sha256": "9580c60052b0552d19d29221ce3326bf11f5bcbafc3280a7eaa562d96d815dbc",
+      "role": "loads zotero-notesync.cfg at startup"
+    },
+    {
+      "path": "D:\\software\\zotero\\zotero-notesync.cfg",
+      "sha256": "d612ca31bdb2a7adea59ddc099addec4964a3bb3cf492677e93bc7d2c988f42f",
+      "role": "custom startup script; writes annotations/notes via Zotero JS API"
+    },
+    {
+      "path": "D:\\software\\zotero-sentence-pair\\server.py",
+      "sha256": "8633cb03d44205ecbde67594a754cc1cf05018ab0a55ad049a513fda11c4828c",
+      "role": "auto-start local OpenAI-compatible translation service on 127.0.0.1:8765; calls Google Translate and MyMemory"
+    },
+    {
+      "path": "C:\\Users\\34137\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup\\Zotero逐句对照翻译.lnk",
+      "role": "starts server.py at login"
+    }
+  ],
+  "candidates": {
+    "grobid": {
+      "version": "0.9.1",
+      "license": "Apache-2.0",
+      "installed": false,
+      "java_required": "OpenJDK 21 for build",
+      "docker_recommended": true
+    },
+    "pdfmathtranslate_next": {
+      "version": "2.10.2",
+      "license": "AGPL-3.0",
+      "installed": true,
+      "python_requires": ">=3.10,<3.14"
+    },
+    "paperqa2": {
+      "version": "2026.8.12",
+      "license": "Apache-2.0",
+      "installed": false,
+      "python_requires": ">=3.11,<3.15",
+      "default_provider": "OpenAI"
+    },
+    "asreview": {
+      "version": "3.0.8",
+      "license": "Apache-2.0",
+      "installed": false,
+      "python_requires": ">=3.10"
+    },
+    "pymupdf": {
+      "version": "1.28.2",
+      "license": "AGPL-3.0 or commercial",
+      "installed_in": "pdf2zh_next venv"
+    },
+    "unpaywall": {
+      "api": "DOI lookup only",
+      "search_api": false
+    },
+    "openalex": {
+      "keyless_rps": 10,
+      "free_key_rps": 30,
+      "free_key_daily_budget_usd": 1.0,
+      "cursor_paging_key_required": true
+    }
+  },
+  "not_tested": [
+    "Zotero Local API write authorization and write request",
+    "Any Zotero plugin runtime behavior on real items",
+    "PDF translation quality or layout preservation on sample PDFs",
+    "GROBID parsing quality on Windows",
+    "PaperQA2 citation/page grounding",
+    "ASReview screening workflow",
+    "Institutional library access or any paywalled full text",
+    "ChatCNS authenticated Drawing workflow"
+  ],
+  "evidence_manifest": "evidence/sources.json"
+}
