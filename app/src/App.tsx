@@ -3,6 +3,7 @@ import { api } from "./api/client";
 import type { Health, Preflight, Template } from "./api/types";
 import { ComplianceBanner } from "./components/ComplianceBanner";
 import { NewPlan } from "./pages/NewPlan";
+import { IS_DEMO } from "./demo/mock";
 import { PlanPreview } from "./pages/PlanPreview";
 
 type Route = { name: "new" } | { name: "plan"; id: string };
@@ -52,13 +53,20 @@ export default function App() {
           <button type="button" className={route.name === "new" ? "nav-link is-active" : "nav-link"} onClick={goNew}>开始查找</button>
         </nav>
         <div className="topbar-meta">
-          <span className="phase-badge">测试版</span>
-          <span className={"api-status " + (health ? "is-ok" : "is-down")} title={health ? "服务正常 · 测试版不联网" : "服务未连接"}>
+          <span className="phase-badge">{IS_DEMO ? "演示版" : "测试版"}</span>
+          <span className={"api-status " + (IS_DEMO ? "is-demo" : health ? "is-ok" : "is-down")} title={IS_DEMO ? "演示版 · 示例数据 · 不联网" : health ? "服务正常 · 测试版不联网" : "服务未连接"}>
             <span className="api-dot" aria-hidden="true" />
-            {health ? "服务正常" : "服务未连接"}
+            {IS_DEMO ? "演示模式" : health ? "服务正常" : "服务未连接"}
           </span>
         </div>
       </header>
+
+      {IS_DEMO ? (
+        <div className="demo-banner">
+          <strong>演示版</strong>
+          <span>示例数据走一遍流程，不联网、不查库、不碰你的文件。</span>
+        </div>
+      ) : null}
 
       <ComplianceBanner preflight={preflight} />
 
@@ -77,7 +85,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <span>ResearchFlow · 只在你电脑上运行 · 不下载、不碰你的文件</span>
+        <span>{IS_DEMO ? "ResearchFlow 演示版 · 示例数据 · 不联网" : "ResearchFlow · 只在你电脑上运行 · 不下载、不碰你的文件"}</span>
       </footer>
     </div>
   );

@@ -1,0 +1,447 @@
+{
+  "schema_version": "1.0",
+  "plan_id": "pln_b01cd31a2a8846cb",
+  "status": "preview_ready",
+  "plan_revision": 1,
+  "confirmed_at": null,
+  "confirmed_revision": null,
+  "requires_user_confirmation": true,
+  "user_request_original": "我想找近五年关于纤维素摩擦发电机的综述，重点是原理和可穿戴传感器。",
+  "research_question": "围绕“纤维素基摩擦纳米发电机”，以材料为对象，把综述找齐，重点看材料、机理；帮你看清主要结论、证据够不够硬，以及还有哪些问题没解决。",
+  "topic": "纤维素基摩擦纳米发电机",
+  "object": "材料",
+  "dimensions": [
+    "材料",
+    "机理"
+  ],
+  "scope": {
+    "date_range": {
+      "mode": "custom",
+      "start": 2022,
+      "end": 2026,
+      "preset": "last_5",
+      "display": "近5年（2022–2026，含当年）"
+    },
+    "publication_types": {
+      "mode": "custom",
+      "selected": [
+        "review"
+      ],
+      "match": "any"
+    },
+    "languages": {
+      "mode": "custom",
+      "selected": [
+        "en"
+      ]
+    },
+    "venue": {
+      "mode": "unrestricted",
+      "selected": []
+    },
+    "metrics": {
+      "mode": "disabled",
+      "scheme": "JCR",
+      "value": "",
+      "year": null,
+      "suggestion": false
+    },
+    "authors": {
+      "mode": "unrestricted",
+      "selected": []
+    },
+    "dimensions": {
+      "mode": "custom",
+      "selected": [
+        "材料",
+        "机理"
+      ],
+      "origin": "user_specified"
+    },
+    "fulltext_preference": "unrestricted",
+    "purpose": "general_survey",
+    "providers": [
+      "OpenAlex",
+      "Crossref"
+    ],
+    "inclusion_criteria": [],
+    "exclusion_criteria": [],
+    "warnings": [],
+    "structured_snapshot": {
+      "topic": "纤维素基摩擦纳米发电机",
+      "object": "材料",
+      "dimensions": [
+        "材料",
+        "机理"
+      ],
+      "literature_types": [
+        "review"
+      ],
+      "date_mode": "last_5",
+      "date_start": null,
+      "date_end": null,
+      "languages": [
+        "en"
+      ],
+      "venue": "",
+      "metrics_mode": "disabled",
+      "metrics_scheme": "JCR",
+      "metrics_value": "",
+      "metrics_year": null,
+      "authors": "",
+      "providers": [
+        "OpenAlex",
+        "Crossref"
+      ],
+      "fulltext_preference": "unrestricted",
+      "inclusion_text": "",
+      "exclusion_text": "",
+      "purpose": "general_survey",
+      "notes": ""
+    }
+  },
+  "terms": [
+    {
+      "term_id": "trm_e14545edb94443ab",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "concept_group": "纤维素",
+      "term": "纤维素",
+      "language": "zh",
+      "origin": "user_implied",
+      "evidence": "用户输入中出现「纤维素」",
+      "enabled": true,
+      "sort_order": 0
+    },
+    {
+      "term_id": "trm_d957482df6b446cb",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "concept_group": "纤维素",
+      "term": "cellulose",
+      "language": "en",
+      "origin": "user_translation",
+      "evidence": "「纤维素」的标准英文表达",
+      "enabled": true,
+      "sort_order": 1
+    },
+    {
+      "term_id": "trm_97273c5f07f74ef9",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "concept_group": "纤维素",
+      "term": "cellulose nanofibril",
+      "language": "en",
+      "origin": "system_suggestion",
+      "evidence": "扩展同义词，默认关闭，需用户确认",
+      "enabled": false,
+      "sort_order": 2
+    },
+    {
+      "term_id": "trm_9086ea8ab66f4c6a",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "concept_group": "纤维素",
+      "term": "nanocellulose",
+      "language": "en",
+      "origin": "system_suggestion",
+      "evidence": "扩展同义词，默认关闭，需用户确认",
+      "enabled": false,
+      "sort_order": 3
+    },
+    {
+      "term_id": "trm_e1e2c171bc4b493e",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "concept_group": "摩擦纳米发电机",
+      "term": "摩擦纳米发电机",
+      "language": "zh",
+      "origin": "user_implied",
+      "evidence": "用户输入中出现「摩擦纳米发电机」",
+      "enabled": true,
+      "sort_order": 4
+    },
+    {
+      "term_id": "trm_96c9022e70444158",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "concept_group": "摩擦纳米发电机",
+      "term": "triboelectric nanogenerator",
+      "language": "en",
+      "origin": "user_translation",
+      "evidence": "「摩擦纳米发电机」的标准英文表达",
+      "enabled": true,
+      "sort_order": 5
+    },
+    {
+      "term_id": "trm_ab7407adf9954530",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "concept_group": "摩擦纳米发电机",
+      "term": "TENG",
+      "language": "en",
+      "origin": "user_translation",
+      "evidence": "「摩擦纳米发电机」的标准英文表达",
+      "enabled": true,
+      "sort_order": 6
+    },
+    {
+      "term_id": "trm_493234c7b7014906",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "concept_group": "摩擦纳米发电机",
+      "term": "triboelectric generator",
+      "language": "en",
+      "origin": "system_suggestion",
+      "evidence": "扩展同义词，默认关闭，需用户确认",
+      "enabled": false,
+      "sort_order": 7
+    },
+    {
+      "term_id": "trm_e6b1a7a82bd04a41",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "concept_group": "摩擦纳米发电机",
+      "term": "nanogenerator",
+      "language": "en",
+      "origin": "system_suggestion",
+      "evidence": "扩展同义词，默认关闭，需用户确认",
+      "enabled": false,
+      "sort_order": 8
+    }
+  ],
+  "filters": [
+    {
+      "filter_id": "flt_65b2f4a5dea44753",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "date_range",
+      "operator": "between",
+      "value_json": "{\"start\":2022,\"end\":2026}",
+      "origin": "user_specified",
+      "restrictive": true,
+      "enabled": true,
+      "confirmed_by_user": true,
+      "label": "发表时间：近5年（2022–2026，含当年）",
+      "rationale": "用户明确提出时间范围。",
+      "sort_order": 0,
+      "value": {
+        "start": 2022,
+        "end": 2026
+      }
+    },
+    {
+      "filter_id": "flt_bca6e45c0c2f471f",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "publication_types",
+      "operator": "in",
+      "value_json": "[\"review\"]",
+      "origin": "user_specified",
+      "restrictive": true,
+      "enabled": true,
+      "confirmed_by_user": true,
+      "label": "文献类型：综述",
+      "rationale": "用户明确提出的文献类型。",
+      "sort_order": 1,
+      "value": [
+        "review"
+      ]
+    },
+    {
+      "filter_id": "flt_79c63d5335c94753",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "languages",
+      "operator": "in",
+      "value_json": "[\"en\"]",
+      "origin": "user_specified",
+      "restrictive": true,
+      "enabled": true,
+      "confirmed_by_user": true,
+      "label": "语言：英文",
+      "rationale": "用户明确提出的语言范围。",
+      "sort_order": 2,
+      "value": [
+        "en"
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption_id": "asm_28aa0ada4bba46dc",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "date_range",
+      "default_label": "时间范围",
+      "default_value": "近5年（2022–2026，含当年）",
+      "rationale": "未指定时不限制年份；不得默认近五年。",
+      "restrictive": true,
+      "user_choice": "近5年（2022–2026，含当年）",
+      "sort_order": 0
+    },
+    {
+      "assumption_id": "asm_f09ff79512d34d82",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "publication_types",
+      "default_label": "文献类型",
+      "default_value": "综述",
+      "rationale": "未选择时不排除任何类型。",
+      "restrictive": true,
+      "user_choice": "review",
+      "sort_order": 1
+    },
+    {
+      "assumption_id": "asm_cc6c4fb97b834ffb",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "languages",
+      "default_label": "语言",
+      "default_value": "英文",
+      "rationale": "未指定语言时不得默认只检索英文。",
+      "restrictive": true,
+      "user_choice": "en",
+      "sort_order": 2
+    },
+    {
+      "assumption_id": "asm_8f1ffab2ec384d24",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "venue",
+      "default_label": "期刊/出版物",
+      "default_value": "不限",
+      "rationale": "未指定期刊时不限制；期刊指标只用于排序建议。",
+      "restrictive": false,
+      "user_choice": null,
+      "sort_order": 3
+    },
+    {
+      "assumption_id": "asm_4d471d88347f4ad1",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "journal_metrics",
+      "default_label": "期刊指标",
+      "default_value": "不启用",
+      "rationale": "默认不启用；必须有指标体系、年份和可核验来源。",
+      "restrictive": false,
+      "user_choice": null,
+      "sort_order": 4
+    },
+    {
+      "assumption_id": "asm_18b1369e9e77452e",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "authors",
+      "default_label": "作者/团队",
+      "default_value": "不限",
+      "rationale": "未指定时不限制；同名作者不得自动合并。",
+      "restrictive": false,
+      "user_choice": null,
+      "sort_order": 5
+    },
+    {
+      "assumption_id": "asm_401cc88539044cef",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "dimensions",
+      "default_label": "关注维度",
+      "default_value": "材料、机理",
+      "rationale": "关注维度用于结果组织与阅读重点，不编译为来源过滤器。",
+      "restrictive": false,
+      "user_choice": null,
+      "sort_order": 6
+    },
+    {
+      "assumption_id": "asm_882a2d260b9045a1",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "fulltext",
+      "default_label": "全文获取偏好",
+      "default_value": "不限",
+      "rationale": "全文可得性不删除检索结果，只影响后续获取顺序。",
+      "restrictive": false,
+      "user_choice": null,
+      "sort_order": 7
+    },
+    {
+      "assumption_id": "asm_1dc5aec810f54c01",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "exclusions",
+      "default_label": "排除条件",
+      "default_value": "无",
+      "rationale": "未指定时排除列表为空；系统推断的排除项必须关闭并单独列出。",
+      "restrictive": false,
+      "user_choice": null,
+      "sort_order": 8
+    },
+    {
+      "assumption_id": "asm_a86dcdbdf79f428f",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "field": "purpose",
+      "default_label": "检索目的",
+      "default_value": "常规领域调研",
+      "rationale": "只影响结果组织和报告模板，不增加排除条件。",
+      "restrictive": false,
+      "user_choice": null,
+      "sort_order": 9
+    }
+  ],
+  "providers": [
+    {
+      "provider_row_id": "prv_4835ddc1a3bc4b69",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "provider_name": "OpenAlex",
+      "enabled": true,
+      "capability_note": "跨学科元数据与主题检索，覆盖广，支持摘要检索与开放获取位置。",
+      "limitation_note": "无 key 约 10 请求/秒；摘要需从 inverted index 还原；专利覆盖有限。",
+      "execution_mode": "disabled_in_phase1",
+      "sort_order": 0
+    },
+    {
+      "provider_row_id": "prv_cb1d95c2722843a3",
+      "plan_id": "pln_b01cd31a2a8846cb",
+      "provider_name": "Crossref",
+      "enabled": true,
+      "capability_note": "DOI 权威元数据，适合按题名/作者/期刊核验与补全。",
+      "limitation_note": "主题检索召回较弱；无独立综述类型；不支持语言过滤。",
+      "execution_mode": "disabled_in_phase1",
+      "sort_order": 1
+    }
+  ],
+  "inclusion_criteria": [],
+  "exclusion_criteria": [],
+  "sort_rules": [],
+  "query_previews": [
+    {
+      "provider": "OpenAlex",
+      "applicable": true,
+      "query": "search=(\"纤维素\" OR \"cellulose\") AND (\"摩擦纳米发电机\" OR \"triboelectric nanogenerator\" OR \"TENG\")&filter=from_publication_date:2022-01-01,to_publication_date:2026-12-31,type:review,language:en",
+      "field_syntax_note": "title_and_abstract.search 支持布尔与引号短语；filter 以逗号分隔，多个 type 为 OR。",
+      "limitations": [
+        "OpenAlex 的主题检索使用 title_and_abstract.search；未索引全文。",
+        "期刊名需先解析为 source ID，本阶段不生成未经核验的期刊过滤参数。"
+      ],
+      "not_executed": true
+    },
+    {
+      "provider": "Crossref",
+      "applicable": true,
+      "query": "query.bibliographic=(\"纤维素\" OR \"cellulose\") AND (\"摩擦纳米发电机\" OR \"triboelectric nanogenerator\" OR \"TENG\")&filter=from-pub-date:2022-01-01,until-pub-date:2026-12-31,type:journal-article",
+      "field_syntax_note": "query.bibliographic 支持短语；filter 以逗号分隔，多值为 OR。",
+      "limitations": [
+        "Crossref 无独立的“综述”类型，综述识别依赖标题/摘要与后续筛选。",
+        "Crossref 不支持语言过滤参数；语言条件只能在客户端后置核验。"
+      ],
+      "not_executed": true
+    }
+  ],
+  "coverage_gaps": [
+    "Phase 1 未执行任何检索，以下为来源能力说明，不代表实际结果数量。",
+    "Semantic Scholar 未启用：需 API key，未配置时速率很低。",
+    "CORE 未启用：需 API key；开放获取全文覆盖未验证。",
+    "专利与学位论文的覆盖取决于来源，当前未做实测。",
+    "排除条件尚未编译为来源语法；Phase 2 必须逐来源核验 NOT/后置过滤。"
+  ],
+  "warnings": [],
+  "notes": "",
+  "parse_engine": "deterministic_rules",
+  "parse_rule_version": "rules-2026.11.27",
+  "authorization": {
+    "grants": [
+      "按这一版方案，去学术库查找论文"
+    ],
+    "does_not_grant": [
+      "下载全文 PDF",
+      "上传 PDF 到云端或第三方",
+      "写入 Zotero（条目、集合、批注）",
+      "覆盖或修改本地文件",
+      "翻译 PDF",
+      "调用本机的翻译服务"
+    ],
+    "scope_note": "确认只代表可以去找论文；下载全文、上传 PDF、写进 Zotero、改动本地文件，都要另外再同意。",
+    "phase1_note": "测试版还没接任何学术库；就算你确认了，也不会真的联网。"
+  },
+  "created_at": "2026-12-07T22:43:33+08:00",
+  "updated_at": "2026-12-07T22:43:33+08:00"
+}

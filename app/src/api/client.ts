@@ -1,4 +1,5 @@
 import type { Health, Plan, Preflight, Run, Template } from "./types";
+import { demoApi, IS_DEMO } from "../demo/mock";
 
 export class ApiError extends Error {
   code: string;
@@ -27,7 +28,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   return data as T;
 }
 
-export const api = {
+const realApi = {
   health: () => request<Health>("/health"),
   preflight: () => request<Preflight>("/api/preflight"),
   templates: () => request<{ templates: Template[]; note: string }>("/api/templates"),
@@ -59,3 +60,5 @@ export const api = {
   getRuns: (planId: string) => request<{ runs: Run[] }>("/api/plans/" + planId + "/runs"),
   createRun: (planId: string) => request<Run>("/api/search-runs", { method: "POST", body: JSON.stringify({ plan_id: planId }) })
 };
+
+export const api = IS_DEMO ? demoApi : realApi;

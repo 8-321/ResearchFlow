@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { api, ApiError } from "../api/client";
 import type { Filter, Plan, Provider, QueryPreview, Run, Term } from "../api/types";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { IS_DEMO } from "../demo/mock";
 import { StatusPill } from "../components/StatusPill";
 import { LANGUAGE_OPTIONS, LITERATURE_OPTIONS, ORIGIN_LABELS } from "../lib/options";
 
@@ -17,6 +18,8 @@ const ORIGIN_SHORT: Record<string, string> = {
   system_suggestion: "建议",
   default: "默认"
 };
+
+const EDITION = IS_DEMO ? "演示版" : "测试版";
 
 export function formatTime(value: string | null): string {
   if (!value) return "—";
@@ -198,7 +201,7 @@ interface PreviewViewProps {
 function statusNote(plan: Plan, run: Run | null): string {
   if (plan.status === "preview_ready") return "尚未确认。";
   if (plan.status === "confirmed") return run ? "已确认，已经排上队。" : "已确认，可以开始查找。";
-  if (plan.status === "running") return "查找已开始；测试版不会联网，外部请求 0 次。";
+  if (plan.status === "running") return "查找已开始；" + EDITION + "不会联网，外部请求 0 次。";
   if (plan.status === "cancelled") return "已取消，编辑后可恢复。";
   if (plan.status === "completed") return "已完成。";
   if (plan.status === "failed") return "执行失败，请检查后重试。";
@@ -327,7 +330,7 @@ export function PreviewView({
             <div><dt>语言</dt><dd>{languageText}</dd></div>
             <div><dt>不要什么</dt><dd>{exclusionText}</dd></div>
           </dl>
-          <p className="preview-output">会找到多少篇：现在不知道 · 测试版只生成方案，不联网</p>
+          <p className="preview-output">会找到多少篇：现在不知道 · {EDITION}只生成方案，不联网</p>
         </header>
 
         {notice ? (
@@ -519,7 +522,7 @@ export function PreviewView({
                 <div><dt>状态</dt><dd>{run.status === "queued" ? "已排队" : run.status}</dd></div>
                 <div><dt>外部请求</dt><dd>{run.connector_calls}</dd></div>
               </dl>
-              <p>测试版不会联网。</p>
+              <p>{EDITION}不会联网。</p>
             </div>
           ) : null}
 

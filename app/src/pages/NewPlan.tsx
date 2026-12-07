@@ -6,6 +6,7 @@ import { ChipGroup } from "../components/ChipGroup";
 import { LiveSummary } from "../components/LiveSummary";
 import { datePreview, formStateFromPlan, initialFormState, toStructured, validateForm, type FormIssues, type FormState } from "../lib/form";
 import { DIMENSION_OPTIONS, LANGUAGE_OPTIONS, LITERATURE_OPTIONS, METRIC_SCHEMES, PROVIDER_INFO, PURPOSE_OPTIONS } from "../lib/options";
+import { DEMO_SENTENCE, DEMO_TOPIC, IS_DEMO } from "../demo/mock";
 
 interface NewPlanProps {
   templates: Template[];
@@ -26,9 +27,13 @@ function Field(props: { label: string; hint?: string; required?: boolean; error?
   );
 }
 
+const demoFormState: FormState | (() => FormState) = IS_DEMO
+  ? { ...initialFormState(), topic: DEMO_TOPIC, object: "材料", dimensions: ["材料", "机理"], literatureTypes: ["review"], dateMode: "last_5", languages: ["en"] }
+  : initialFormState;
+
 export function NewPlan({ templates, onCreated }: NewPlanProps) {
-  const [state, setState] = useState<FormState>(initialFormState);
-  const [naturalText, setNaturalText] = useState("");
+  const [state, setState] = useState<FormState>(demoFormState);
+  const [naturalText, setNaturalText] = useState(IS_DEMO ? DEMO_SENTENCE : "");
   const [activeTemplate, setActiveTemplate] = useState<string | null>(null);
   const [previousText, setPreviousText] = useState<string | null>(null);
   const [issues, setIssues] = useState<FormIssues>({});
