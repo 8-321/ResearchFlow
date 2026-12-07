@@ -32,8 +32,9 @@ export function LiveSummary({ state, naturalText }: { state: FormState; naturalT
   return (
     <aside className="live-summary" aria-label="当前条件摘要">
       <div className="summary-head">
-        <span className="eyebrow">当前摘要</span>
-        <h2>{state.topic.trim() || "待填写研究主题"}</h2>
+        <span className="eyebrow">System reading</span>
+        <h2>系统理解为</h2>
+        <p className="summary-topic">{state.topic.trim() || "待填写研究主题"}</p>
       </div>
 
       <dl className="summary-list">

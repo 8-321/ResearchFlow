@@ -46,12 +46,13 @@ export default function App() {
         <div className="brand">
           <span className="brand-mark" aria-hidden="true">RF</span>
           <strong>ResearchFlow</strong>
+          <span className="brand-sub">Preview</span>
         </div>
         <nav className="topbar-nav" aria-label="主导航">
           <button type="button" className={route.name === "new" ? "nav-link is-active" : "nav-link"} onClick={goNew}>新建检索</button>
         </nav>
         <div className="topbar-meta">
-          <span className="phase-badge">Phase 1</span>
+          <span className="phase-badge">Phase 01</span>
           <span className={"api-status " + (health ? "is-ok" : "is-down")} title={health ? "API 正常 · 连接器关闭" : "API 未连接"}>
             <span className="api-dot" aria-hidden="true" />
             {health ? "API 正常" : "API 未连接"}

@@ -246,6 +246,26 @@ export function PreviewView({
   const languageText = selectedLabels(plan.scope.languages?.selected ?? [], LANGUAGE_OPTIONS) || "不限";
   const dateText = plan.scope.date_range?.display ?? "不限";
   const exclusionText = plan.exclusion_criteria.length ? plan.exclusion_criteria.join("、") : "无";
+  const suggestions = [
+    ...plan.filters
+      .filter((item) => item.origin === "system_suggestion" && !item.enabled)
+      .map((item) => ({
+        key: "filter-" + item.filter_id,
+        kind: "条件",
+        title: item.label,
+        detail: item.rationale,
+        enable: () => onMutate(() => api.updateFilter(plan.plan_id, item.filter_id, { enabled: true }), "建议条件已启用，需要重新确认。")
+      })),
+    ...plan.terms
+      .filter((item) => item.origin === "system_suggestion" && !item.enabled)
+      .map((item) => ({
+        key: "term-" + item.term_id,
+        kind: "术语",
+        title: item.term,
+        detail: item.evidence,
+        enable: () => onMutate(() => api.updateTerm(plan.plan_id, item.term_id, { enabled: true }), "建议术语已启用，需要重新确认。")
+      }))
+  ];
 
   function saveQuestion() {
     const next = question.trim();
@@ -262,6 +282,7 @@ export function PreviewView({
       <div className="preview-main">
         <header className="preview-head">
           <button type="button" className="link-button back-link" onClick={onBack}>← 新建</button>
+          <span className="eyebrow">02 / Plan preview · 检索计划</span>
           <div className="preview-title-row">
             <div>
               <h1>{plan.topic || "未命名检索计划"}</h1>
@@ -299,6 +320,7 @@ export function PreviewView({
             <div><dt>语言</dt><dd>{languageText}</dd></div>
             <div><dt>排除</dt><dd>{exclusionText}</dd></div>
           </dl>
+          <p className="preview-output">执行后输出：数量未知 · Phase 1 不执行连接器</p>
         </header>
 
         {notice ? (
@@ -323,6 +345,29 @@ export function PreviewView({
         ) : null}
 
         {error ? <div className="form-error page-error" role="alert">{error}</div> : null}
+
+        <section className="card suggested-card">
+          <div className="card-head">
+            <h2>建议但未启用</h2>
+            <span>{suggestions.length} 项 · 系统建议，需用户选择</span>
+          </div>
+          {suggestions.length > 0 ? (
+            <div className="suggested-list">
+              {suggestions.map((item) => (
+                <div className="suggested-row" key={item.key}>
+                  <span className="suggested-kind">{item.kind}</span>
+                  <div className="suggested-main">
+                    <strong>{item.title}</strong>
+                    <p>{item.detail}</p>
+                  </div>
+                  <button type="button" className="btn btn-secondary" disabled={busy} onClick={item.enable}>启用</button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="suggested-empty">无待确认建议。</p>
+          )}
+        </section>
 
         <section className="card">
           <div className="card-head">
@@ -384,8 +429,8 @@ export function PreviewView({
 
         <details className="card">
           <summary className="card-summary">
-            <h2>检索式</h2>
-            <span>{plan.query_previews.length} 条 · 仅预览</span>
+            <h2>检索式与来源</h2>
+            <span>{plan.query_previews.length} 条 · {enabledProviders.length} 个来源 · {plan.coverage_gaps.length} 条缺口</span>
           </summary>
           <div className="card-body">
             <div className="query-list">
@@ -397,20 +442,14 @@ export function PreviewView({
               })}
               {plan.query_previews.length === 0 ? <p className="empty">没有启用任何来源。</p> : null}
             </div>
-          </div>
-        </details>
-
-        <details className="card">
-          <summary className="card-summary">
-            <h2>来源</h2>
-            <span>{enabledProviders.length} 个启用</span>
-          </summary>
-          <div className="card-body">
+            <h3 className="sub-head">来源能力</h3>
             <div className="provider-list">
               {plan.providers.map((provider) => (
                 <ProviderRow key={provider.provider_row_id} planId={plan.plan_id} provider={provider} busy={busy} onMutate={onMutate} />
               ))}
             </div>
+            <h3 className="sub-head">覆盖缺口</h3>
+            <ul className="plain-list">{plan.coverage_gaps.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
         </details>
 
@@ -441,16 +480,6 @@ export function PreviewView({
 
         <details className="card">
           <summary className="card-summary">
-            <h2>覆盖缺口</h2>
-            <span>{plan.coverage_gaps.length} 条</span>
-          </summary>
-          <div className="card-body">
-            <ul className="plain-list">{plan.coverage_gaps.map((item) => <li key={item}>{item}</li>)}</ul>
-          </div>
-        </details>
-
-        <details className="card">
-          <summary className="card-summary">
             <h2>授权范围</h2>
             <span>确认 ≠ 下载 / 上传 / 写 Zotero</span>
           </summary>
@@ -462,10 +491,7 @@ export function PreviewView({
 
       <aside className="preview-rail">
         <div className="rail-card">
-          <div className="rail-top">
-            <StatusPill status={plan.status} />
-            <span className="revision-chip">rev {plan.plan_revision}</span>
-          </div>
+          <span className="eyebrow">Next / 下一步</span>
           <p className="rail-note">{statusNote(plan, run)}</p>
 
           {run ? (
@@ -541,7 +567,17 @@ function FilterRow({
         </div>
         <p>{filter.rationale}</p>
       </div>
-      <span className={"filter-state " + (filter.enabled ? "on" : "")}>{filter.enabled ? "生效" : "关闭"}</span>
+      <div className="filter-actions">
+        <span className={"filter-state " + (filter.enabled ? "on" : "")}>{filter.enabled ? "生效" : "关闭"}</span>
+        {filter.enabled ? (
+          <button
+            type="button"
+            className="link-button"
+            disabled={busy}
+            onClick={() => onMutate(() => api.updateFilter(planId, filter.filter_id, { enabled: false }), "已恢复当前项默认，需要重新确认。")}
+          >恢复默认</button>
+        ) : null}
+      </div>
     </div>
   );
 }

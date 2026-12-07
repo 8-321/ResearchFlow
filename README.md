@@ -10,6 +10,7 @@
 - 二次确认：必须勾选“我确认本次检索计划”并知悉授权范围；确认检索不等于授权下载/上传/写 Zotero/覆盖文件。
 - 修改限制性条件会自动 `plan_revision + 1` 并让确认失效；未确认创建任务返回 409。
 - 审计日志、密钥脱敏、只读合规预检、重启后恢复。
+- 界面为近黑底、暖白字、橙色单强调的编辑风；新建页 64px 大标题 + 编号分区，预览页细分隔线 + 折叠区。
 
 ## 明确不做（Phase 1）
 
@@ -39,8 +40,8 @@ powershell -ExecutionPolicy Bypass -File .\scripts\test-all.ps1
 单独执行：
 
 - 后端：`cd backend; .\.venv\Scripts\python -m pytest -q` → **30 passed**
-- 前端：`cd app; pnpm test` → **11 passed**
-- 构建：`cd app; pnpm build` → index 0.78 kB / CSS 26.71 kB / JS 269.17 kB（gzip 82.75 kB）
+- 前端：`cd app; pnpm test` → **12 passed**
+- 构建：`cd app; pnpm build` → index 0.78 kB / CSS 33.41 kB / JS 270.74 kB（gzip 83.15 kB）
 
 ## 目录
 
@@ -89,6 +90,7 @@ ResearchFlow/
 
 - 演示计划：`http://127.0.0.1:8788/#/plans/pln_5b08bd292a9d4d35`（已确认 revision 1；运行 `run_420362872c194639` 状态 `queued`）。
 - 截图：`evidence/phase1/screenshots/`（01–08，桌面 + 移动端）。
+- 本轮风格调研与改版证据：`evidence/research/ANBOT_STYLE.md`、`evidence/research/anbot-v2/`。
 - 机器可读事实：`evidence/phase1/screenshots/ui-run.json`（0 console error、0 连接器调用）。
 - 哈希清单：`evidence/phase1/MANIFEST.json`（截图、构建产物、数据库、文档的 SHA-256）。
 

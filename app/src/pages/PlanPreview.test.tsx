@@ -39,6 +39,13 @@ describe("PlanPreview", () => {
     expect(screen.getAllByText("默认 / 不限").length).toBeGreaterThan(0);
   });
 
+  it("separates suggested conditions and offers per-item defaults", () => {
+    renderPreview();
+    expect(screen.getByText("建议但未启用")).toBeInTheDocument();
+    expect(screen.getByText(/系统建议，需用户选择/)).toBeInTheDocument();
+    expect(screen.getByText("恢复默认")).toBeInTheDocument();
+  });
+
   it("shows the invalidation banner after a restrictive edit", () => {
     renderPreview({ invalidatedFrom: 1 });
     expect(screen.getByTestId("invalidated-banner")).toHaveTextContent("原确认已失效");

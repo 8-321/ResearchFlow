@@ -104,13 +104,17 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
     <form className="new-plan" onSubmit={submit} noValidate>
       <div className="new-plan-main">
         <header className="page-intro">
-          <span className="eyebrow">新建检索</span>
+          <span className="eyebrow">01 / New search · 新建检索</span>
           <h1>你要找什么文献？</h1>
-          <p>一句话或逐项填写。未填写的条件一律按“不限”处理。</p>
+          <p>一句话或逐项填写。未填写的条件按“不限”处理，不构成排除。</p>
         </header>
 
         <section className="panel">
-          <label className="field-label" htmlFor="request">需求描述</label>
+          <div className="section-head">
+            <span className="section-index">01</span>
+            <h2>需求描述</h2>
+            <span className="section-meta">自然语言 / 模板</span>
+          </div>
           <textarea
             id="request"
             className="natural-input"
@@ -154,6 +158,7 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
 
         <section className="panel">
           <div className="panel-head">
+            <span className="section-index">02</span>
             <h2>条件</h2>
             <span>不填 = 不限</span>
           </div>
@@ -183,7 +188,7 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
           <ChipGroup
             legend="文献类型"
             name="literature-types"
-            hint="可多选；不选 = 全部类型。"
+            hint="不选 = 全部类型"
             options={LITERATURE_OPTIONS}
             multiple
             selected={state.literatureTypes}
@@ -227,7 +232,7 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
           <ChipGroup
             legend="语言"
             name="languages"
-            hint="不选 = 不限语言，不会默认只检索英文。"
+            hint="不选 = 不限语言，不默认只检索英文"
             options={LANGUAGE_OPTIONS}
             multiple
             selected={state.languages}
@@ -252,7 +257,7 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
                 );
               })}
             </div>
-            <p className="field-hint">默认 OpenAlex + Crossref；Phase 1 只生成检索式，不请求来源。</p>
+            <p className="field-hint">默认 OpenAlex + Crossref；不发起请求。</p>
           </fieldset>
         </section>
 

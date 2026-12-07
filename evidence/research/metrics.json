@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-06T10:01:08.072Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "current": {
+    "new_plan": {
+      "visible_chars": 662,
+      "total_interactive": 56,
+      "buttons": 32,
+      "inputs": 23,
+      "details": 1,
+      "viewport_interactive": 28,
+      "viewport_buttons": 20,
+      "viewport_inputs": 8
+    },
+    "preview": {
+      "visible_chars": 738,
+      "total_interactive": 50,
+      "buttons": 26,
+      "inputs": 16,
+      "details": 8
+    }
+  },
+  "references": {
+    "elicit": {
+      "viewport_interactive": 9,
+      "viewport_buttons": 0,
+      "viewport_inputs": 0
+    },
+    "consensus": {
+      "visible_chars": 1001,
+      "total_interactive": 30,
+      "buttons": 17,
+      "inputs": 2,
+      "viewport_interactive": 21,
+      "viewport_buttons": 14,
+      "viewport_inputs": 1
+    },
+    "linear": {
+      "visible_chars": 8406,
+      "total_interactive": 137,
+      "buttons": 71,
+      "inputs": 2
+    },
+    "semanticscholar": {
+      "note": "navy + gold, search-first; older visual system, not used as style reference"
+    }
+  },
+  "target": {
+    "new_plan_visible_chars_max": 430,
+    "new_plan_total_interactive_max": 40,
+    "new_plan_buttons_max": 20,
+    "new_plan_first_viewport_inputs_max": 5,
+    "preview_visible_chars_max": 520,
+    "preview_details_max": 4,
+    "accent_colors": [
+      "teal",
+      "amber",
+      "red_only_for_errors"
+    ]
+  },
+  "screenshots": {
+    "current_flow": [
+      "01-start.png",
+      "02-filled.png",
+      "03-preview.png",
+      "04-confirm.png",
+      "05-mobile-start.png",
+      "06-mobile-preview.png"
+    ],
+    "references": [
+      "elicit.png",
+      "consensus.png",
+      "semanticscholar.png",
+      "linear.png"
+    ]
+  }
+}

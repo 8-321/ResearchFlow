@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+:root{--bg:#FAFAF7;--surface:#FFFFFF;--ink:#161616;--ink2:#333333;--muted:#6B6B6B;--line:#E7E5DF;--accent:#0F5B52;--accent-dark:#0A453E;--accent-soft:#EAF2EF;--amber:#A66A12;--amber-soft:#FBF3E4;--danger:#B42318}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:13px;line-height:1.5}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{height:56px;display:flex;align-items:center;gap:20px;padding:0 28px;background:rgba(250,250,247,.92);border-bottom:1px solid var(--line);position:sticky;top:0}
+.brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:14px}
+.mark{width:28px;height:28px;border-radius:7px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.04em}
+.nav{color:var(--muted);font-size:12.5px;padding:6px 10px;border-radius:6px}
+.nav.active{background:#F1F0EC;color:var(--ink);font-weight:600}
+.topright{margin-left:auto;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:11.5px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:5px}
+.page{max-width:1180px;margin:0 auto;padding:30px 28px 48px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.hero h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:30px;line-height:1.2;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--muted);font-size:12.5px}
+.notice{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;color:var(--muted);font-size:11.5px;margin-bottom:18px}
+.notice b{color:var(--ink2);font-weight:600}
+.notice .warn{width:6px;height:6px;border-radius:50%;background:var(--amber);display:inline-block}
+.notice .link{margin-left:auto;color:var(--accent);text-decoration:none}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card+.card{margin-top:12px}
+.label{font-size:12px;font-weight:600;color:var(--ink2);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.req{font-size:9.5px;color:var(--danger);border:1px solid #E7B4AE;background:#FDF1EF;border-radius:999px;padding:0 5px}
+textarea,input,select{width:100%;border:1px solid #DCD9D1;border-radius:8px;background:#fff;padding:9px 10px;outline:none;font-size:12.5px}
+textarea{min-height:96px;resize:none;line-height:1.6}
+input,select{height:36px}
+textarea::placeholder,input::placeholder{color:#A3A099}
+textarea:focus,input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,91,82,.09)}
+.promptfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.templates{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mini{font-size:11px;color:var(--muted)}
+.chip{height:30px;border:1px solid #DCD9D1;background:#fff;border-radius:999px;padding:0 10px;font-size:11.5px;color:var(--ink2);white-space:nowrap;line-height:28px}
+.chip.on{background:var(--accent-soft);border-color:#B9D5CE;color:var(--accent-dark);font-weight:600}
+.chip.suggest{background:var(--amber-soft);border-color:#E7CFA8;color:var(--amber)}
+.btn{height:34px;border-radius:8px;border:1px solid transparent;padding:0 14px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--muted)}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seg{display:flex;gap:2px;background:#F5F4F0;border:1px solid #E7E5DF;border-radius:8px;padding:3px}
+.seg span{flex:1;text-align:center;font-size:11.5px;padding:5px 8px;border-radius:6px;color:var(--muted);white-space:nowrap}
+.seg span.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.hint{font-size:10.5px;color:var(--muted);margin-top:4px}
+.divider{height:1px;background:var(--line);margin:14px 0}
+.more{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--muted);padding:2px 1px}
+.more b{color:var(--ink2);font-weight:600;font-size:12px}
+.summary{position:sticky;top:78px}
+.summary h2{font-size:14px;margin:0 0 12px;font-weight:650}
+.topic{font-size:17px;line-height:1.35;font-weight:600;margin-bottom:12px}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #F0EEE9;font-size:11.5px}
+.row:last-child{border-bottom:0}
+.row span{color:var(--muted)}
+.row b{font-weight:500;text-align:right;max-width:190px}
+.note{margin-top:10px;background:#F7F6F2;border-radius:7px;padding:7px 9px;font-size:10.5px;color:var(--muted)}
+.note b{color:var(--ink2);font-weight:600}
+.submit{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:2px 2px 0}
+.submit .left{font-size:11px;color:var(--muted)}
+.submit .btn{height:38px;padding:0 18px}
+.suggestbox{background:#FCFAF6;border:1px solid #EAD9BC;border-radius:10px;padding:12px}
+.suggestbox h3{font-size:12px;margin:0 0 8px;color:var(--amber)}
+.suggestbox p{font-size:10.5px;color:var(--muted);margin:0 0 8px}
+.terms h3{font-size:11.5px;margin:10px 0 6px;color:var(--ink2)}
+.termrow{display:flex;flex-wrap:wrap;gap:5px}
+.term{height:28px;border:1px solid #E1DED7;border-radius:999px;background:#fff;padding:0 9px;font-size:11px;display:inline-flex;align-items:center;gap:5px;color:var(--ink2)}
+.term.on{background:var(--accent-soft);border-color:#B9D5CE;color:var(--accent-dark)}
+.term .x{color:#9B9890;font-size:11px}
+.acc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0;margin-top:8px}
+.acc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:11px 13px;font-size:12px;font-weight:600;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary span{font-size:10.5px;color:var(--muted);font-weight:400}
+.acc .body{padding:0 13px 12px;border-top:1px solid #F0EEE9;font-size:11px;color:var(--muted)}
+.summarygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
+.summarygrid div{background:#fff;padding:9px 11px}
+.summarygrid span{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.summarygrid b{font-size:11.5px;font-weight:500}
+.rail .card{padding:14px}
+.rail .btn{width:100%}
+.rail .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.rail .links a{font-size:11px;color:var(--accent);text-decoration:none}
+.rail .warn{font-size:10px;color:var(--amber);border-top:1px solid var(--line);padding-top:9px;margin-top:10px}
+.status{display:inline-flex;align-items:center;gap:6px;border:1px solid #E4C48E;background:var(--amber-soft);color:var(--amber);border-radius:999px;padding:3px 9px;font-size:11px;font-weight:600}
+.previewhead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:2px}
+.previewhead h1{font-family:"Noto Serif SC","Songti SC",serif;font-size:27px;margin:0 0 5px;font-weight:600}
+.previewhead p{margin:0;color:var(--muted);font-size:12px;max-width:70ch}
+.rev{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 7px}
+</style></head><body>
+<div class="topbar"><div class="brand"><span class="mark">RF</span>ResearchFlow</div><span class="nav">新建检索</span><div class="topright"><span class="dot"></span>API 正常 · Phase 1</div></div>
+<div class="page">
+  <div class="notice"><span class="warn"></span><b>本地只读预检：</b>检测到 Zotero 注入，本阶段不接入。<a class="link" href="#">详情</a></div>
+  <div class="grid">
+    <div>
+      <div class="previewhead"><div><a href="#" style="font-size:11px;color:var(--muted);text-decoration:none">← 新建</a><h1>纤维素基摩擦纳米发电机</h1><p>围绕“纤维素基摩擦纳米发电机”，以纤维素纳米纤维薄膜为研究对象，系统梳理综述，识别主要结论、证据强度与研究缺口。</p></div><div style="display:flex;gap:6px;align-items:center"><span class="status">● 待确认</span><span class="rev">rev 1</span></div></div>
+      <div class="summarygrid"><div><span>来源</span><b>OpenAlex、Crossref</b></div><div><span>时间</span><b>近 5 年</b></div><div><span>类型</span><b>综述</b></div><div><span>语言</span><b>英文</b></div><div><span>排除</span><b>无</b></div><div><span>执行后输出</span><b>未知（Phase 1 不执行）</b></div></div>
+      <div class="suggestbox" style="margin-top:12px"><h3>建议但未启用 · 4</h3><p>系统认为可能相关，默认关闭。点一下才进入检索。</p><div class="chiprow"><button class="chip suggest">cellulose nanofibril</button><button class="chip suggest">nanocellulose</button><button class="chip suggest">triboelectric generator</button><button class="chip suggest">nanogenerator</button></div></div>
+      <div class="card terms" style="margin-top:12px"><div class="label" style="justify-content:space-between"><span>术语</span><span style="font-weight:400;color:var(--muted);font-size:10.5px">5 / 9 启用 · 灰色为建议</span></div><h3>纤维素 · 2 / 4</h3><div class="termrow"><span class="term on">☑ 纤维素 <span class="x">中</span></span><span class="term on">☑ cellulose <span class="x">EN</span></span><span class="term">☐ cellulose nanofibril <span class="x">EN</span></span><span class="term">☐ nanocellulose <span class="x">EN</span></span></div><h3>摩擦纳米发电机 · 3 / 5</h3><div class="termrow"><span class="term on">☑ 摩擦纳米发电机 <span class="x">中</span></span><span class="term on">☑ triboelectric nanogenerator <span class="x">EN</span></span><span class="term on">☑ TENG <span class="x">EN</span></span><span class="term">☐ triboelectric generator <span class="x">EN</span></span><span class="term">☐ nanogenerator <span class="x">EN</span></span></div></div>
+      <details class="acc"><summary>条件与默认 <span>3 项生效 · 10 项默认</span></summary><div class="body">时间：近 5 年 · 类型：综述 · 语言：英文。其余字段默认不限。</div></details>
+      <details class="acc"><summary>检索式与来源 <span>2 条查询式 · 2 个来源</span></summary><div class="body">OpenAlex、Crossref 分别生成；Phase 1 仅预览，不执行。</div></details>
+      <details class="acc"><summary>纳入 / 排除 / 排序 <span>排除为空</span></summary><div class="body">纳入未指定；不额外限制。排序默认相关性。</div></details>
+      <details class="acc"><summary>授权范围 <span>确认 ≠ 下载 / 上传 / 写 Zotero</span></summary><div class="body">只授权当前 revision 的元数据检索；不授权下载全文、上传 PDF、写入 Zotero 或覆盖文件。</div></details>
+    </div>
+    <aside class="rail"><div class="card"><div class="label" style="margin-bottom:8px">下一步</div><div style="font-size:11px;color:var(--muted);margin-bottom:12px">计划尚未确认。</div><button class="btn primary">确认并开始检索</button><div class="links"><a href="#">编辑条件</a><a href="#">保存模板</a><a href="#" style="color:var(--danger)">取消</a></div><div class="warn">确认 ≠ 下载全文 / 写 Zotero / 覆盖文件。</div></div></aside>
+  </div>
+</div></body></html>

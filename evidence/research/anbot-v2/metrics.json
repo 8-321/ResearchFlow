@@ -1,0 +1,30 @@
+{
+  "newMetrics": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "chars": 459,
+    "interactive": 61,
+    "buttons": 32,
+    "inputs": 23
+  },
+  "previewMetrics": {
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "chars": 642,
+    "interactive": 57,
+    "details": 6,
+    "suggested": 4
+  },
+  "mobileNew": {
+    "scrollWidth": 390,
+    "clientWidth": 390,
+    "firstFieldTop": 311.890625,
+    "summaryTop": 1572.515625
+  },
+  "mobilePreview": {
+    "scrollWidth": 390,
+    "clientWidth": 390
+  },
+  "planId": "pln_74fc9d66fc7445f8",
+  "errors": []
+}
