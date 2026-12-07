@@ -1,10 +1,10 @@
 export const LITERATURE_OPTIONS = [
   { value: "review", label: "综述", hint: "叙述性综述" },
-  { value: "systematic_review", label: "系统综述", hint: "PRISMA / 系统检索" },
-  { value: "meta_analysis", label: "Meta-analysis", hint: "定量合并" },
-  { value: "research_article", label: "原创研究论文", hint: "实验/实证" },
-  { value: "methods_paper", label: "方法论文", hint: "方法学贡献" },
-  { value: "conference_paper", label: "会议论文", hint: "会议录" },
+  { value: "systematic_review", label: "系统综述", hint: "按固定流程查" },
+  { value: "meta_analysis", label: "Meta 分析", hint: "把数据合起来算" },
+  { value: "research_article", label: "实验/研究论文", hint: "自己做实验" },
+  { value: "methods_paper", label: "方法类论文", hint: "讲怎么做" },
+  { value: "conference_paper", label: "会议论文", hint: "会议合集" },
   { value: "thesis", label: "学位论文", hint: "硕博论文" },
   { value: "patent", label: "专利", hint: "专利文献" }
 ] as const;
@@ -66,9 +66,9 @@ export const STATUS_LABELS: Record<string, string> = {
   draft: "草稿",
   preview_ready: "待确认",
   confirmed: "已确认",
-  running: "执行中",
+  running: "进行中",
   completed: "已完成",
-  failed: "失败",
+  failed: "没成功",
   cancelled: "已取消"
 };
 
@@ -76,6 +76,6 @@ export const ORIGIN_LABELS: Record<string, string> = {
   user_specified: "用户指定",
   user_implied: "用户原文",
   user_translation: "标准译名",
-  system_suggestion: "建议，待确认",
+  system_suggestion: "系统猜的，待你确认",
   default: "默认"
 };

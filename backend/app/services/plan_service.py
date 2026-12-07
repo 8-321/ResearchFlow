@@ -65,17 +65,17 @@ PROVIDER_CATALOG = [
 DEFAULT_PROVIDERS = [item["name"] for item in PROVIDER_CATALOG if item["default"]]
 
 AUTHORIZATION = {
-    "grants": ["执行当前 revision 的文献元数据检索"],
+    "grants": ["按这一版方案，去学术库查找论文"],
     "does_not_grant": [
         "下载全文 PDF",
         "上传 PDF 到云端或第三方",
         "写入 Zotero（条目、集合、批注）",
         "覆盖或修改本地文件",
         "翻译 PDF",
-        "调用 127.0.0.1:8765 的本地翻译服务",
+        "调用本机的翻译服务",
     ],
-    "scope_note": "确认检索计划不等于授权任何下载、上传、写入 Zotero 或文件覆盖操作；这些操作需要单独的运行时授权。",
-    "phase1_note": "Phase 1 未接入任何连接器；即使确认，也不会发起外部请求。",
+    "scope_note": "确认只代表可以去找论文；下载全文、上传 PDF、写进 Zotero、改动本地文件，都要另外再同意。",
+    "phase1_note": "测试版还没接任何学术库；就算你确认了，也不会真的联网。",
 }
 
 
@@ -338,9 +338,9 @@ def _coverage_gaps(providers: list[dict], scope: dict) -> list[str]:
 
 def _derive_question(topic: str, object_text: str, types: list[str], dimensions: list[str]) -> str:
     focus = "、".join(rules.LITERATURE_LABELS.get(item, item) for item in types) or "代表性文献"
-    obj = f"，以{object_text}为研究对象" if object_text else ""
-    dims = f"，重点关注{'、'.join(dimensions)}" if dimensions else ""
-    return f"围绕“{topic}”{obj}，系统梳理{focus}{dims}，识别主要结论、证据强度与研究缺口。"
+    obj = f"，以{object_text}为对象" if object_text else ""
+    dims = f"，重点看{'、'.join(dimensions)}" if dimensions else ""
+    return f"围绕“{topic}”{obj}，把{focus}找齐{dims}；帮你看清主要结论、证据够不够硬，以及还有哪些问题没解决。"
 
 
 def _audit(conn: sqlite3.Connection, action: str, target: str, before: Any, after: Any) -> None:

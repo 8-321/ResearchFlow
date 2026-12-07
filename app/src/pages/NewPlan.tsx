@@ -72,7 +72,7 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
     }
     const original = naturalText.trim()
       ? naturalText
-      : "通过结构化表单创建检索任务：" + (state.topic.trim() || "未命名主题");
+      : "通过表单创建查找方案：" + (state.topic.trim() || "未命名主题");
     setSubmitting(true);
     try {
       const created = await api.createPlan({
@@ -104,22 +104,22 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
     <form className="new-plan" onSubmit={submit} noValidate>
       <div className="new-plan-main">
         <header className="page-intro">
-          <span className="eyebrow">01 / New search · 新建检索</span>
-          <h1>你要找什么文献？</h1>
-          <p>一句话或逐项填写。未填写的条件按“不限”处理，不构成排除。</p>
+          <span className="eyebrow">01 / 简单查找</span>
+          <h1>你想找什么资料？</h1>
+          <p>用大白话说就行。没填的地方默认不限，不会偷偷排除。</p>
         </header>
 
         <section className="panel">
           <div className="section-head">
             <span className="section-index">01</span>
-            <h2>需求描述</h2>
-            <span className="section-meta">自然语言 / 模板</span>
+            <h2>用一句话说</h2>
+            <span className="section-meta">可以随便写</span>
           </div>
           <textarea
             id="request"
             className="natural-input"
-            aria-label="描述你要找的文献"
-            placeholder="例如：纤维素基摩擦纳米发电机，近五年综述，重点关注摩擦起电机理和可穿戴传感。"
+            aria-label="描述你要找的资料"
+            placeholder="例如：我想找近五年关于纤维素摩擦发电机的综述，重点是原理和可穿戴传感器。"
             value={naturalText}
             onChange={(event) => {
               setNaturalText(event.target.value);
@@ -129,7 +129,7 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
             maxLength={4000}
           />
           <div className="input-meta">
-            <span>{naturalText.length} / 4000</span>
+            <span>{naturalText.length > 0 ? naturalText.length + " / 4000" : ""}</span>
             {previousText !== null ? (
               <button type="button" className="link-button" onClick={() => {
                 setNaturalText(previousText);
@@ -159,12 +159,12 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
         <section className="panel">
           <div className="panel-head">
             <span className="section-index">02</span>
-            <h2>条件</h2>
-            <span>不填 = 不限</span>
+            <h2>再补几个选择</h2>
+            <span>都可以不填</span>
           </div>
 
           <div className="grid-2">
-            <Field label="研究主题" required error={issues.topic} htmlFor="topic">
+            <Field label="你想研究什么" required error={issues.topic} htmlFor="topic">
               <input
                 id="topic"
                 ref={topicRef}
@@ -174,7 +174,7 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
                 autoComplete="off"
               />
             </Field>
-            <Field label="研究对象" htmlFor="object">
+            <Field label="用在什么对象上" htmlFor="object">
               <input
                 id="object"
                 value={state.object}
@@ -186,9 +186,9 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
           </div>
 
           <ChipGroup
-            legend="文献类型"
+            legend="要哪类资料"
             name="literature-types"
-            hint="不选 = 全部类型"
+            hint="不确定就选“全部类型”。"
             options={LITERATURE_OPTIONS}
             multiple
             selected={state.literatureTypes}
@@ -197,7 +197,7 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
           />
 
           <fieldset className="field date-field" data-testid="date-field">
-            <legend className="field-label">发表时间</legend>
+            <legend className="field-label">什么时候的</legend>
             <div className="segmented">
               {[
                 { value: "unrestricted", label: "不限" },
@@ -230,9 +230,9 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
           </fieldset>
 
           <ChipGroup
-            legend="语言"
+            legend="要什么语言"
             name="languages"
-            hint="不选 = 不限语言，不默认只检索英文"
+            hint="不确定就选“不限语言”。"
             options={LANGUAGE_OPTIONS}
             multiple
             selected={state.languages}
@@ -240,35 +240,36 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
             clearLabel="不限语言"
           />
 
-          <fieldset className="field source-field" data-testid="providers">
-            <legend className="field-label">数据来源</legend>
-            <div className="source-row">
-              {PROVIDER_INFO.map((provider) => {
-                const checked = state.providers.includes(provider.name);
-                return (
-                  <label key={provider.name} className={"source-chip" + (checked ? " is-checked" : "")} title={provider.capability + " " + provider.limitation}>
-                    <input
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => update("providers", checked ? state.providers.filter((item) => item !== provider.name) : [...state.providers, provider.name])}
-                    />
-                    <span>{provider.name}</span>
-                  </label>
-                );
-              })}
-            </div>
-            <p className="field-hint">默认 OpenAlex + Crossref；不发起请求。</p>
-          </fieldset>
         </section>
 
         <details className="panel more">
-          <summary>更多条件 <span>期刊 · 作者 · 指标 · 纳入/排除</span></summary>
+          <summary>高级设置 <span>来源 · 关键词 · 期刊 · 纳入/排除</span></summary>
           <div className="more-body">
+            <fieldset className="field source-field" data-testid="providers">
+              <legend className="field-label">从哪里找</legend>
+              <div className="source-row">
+                {PROVIDER_INFO.map((provider) => {
+                  const checked = state.providers.includes(provider.name);
+                  return (
+                    <label key={provider.name} className={"source-chip" + (checked ? " is-checked" : "")} title={provider.capability + " " + provider.limitation}>
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => update("providers", checked ? state.providers.filter((item) => item !== provider.name) : [...state.providers, provider.name])}
+                      />
+                      <span>{provider.name}</span>
+                    </label>
+                  );
+                })}
+              </div>
+              <p className="field-hint">默认自动选两个学术库；测试版不会真的联网。</p>
+            </fieldset>
+
             <div className="grid-2">
-              <Field label="期刊 / 出版物" htmlFor="venue">
+              <Field label="期刊" htmlFor="venue">
                 <input id="venue" value={state.venue} onChange={(event) => update("venue", event.target.value)} placeholder="例如：Nature Energy" />
               </Field>
-              <Field label="作者 / 团队" htmlFor="authors">
+              <Field label="作者" htmlFor="authors">
                 <input id="authors" value={state.authors} onChange={(event) => update("authors", event.target.value)} placeholder="姓名、ORCID 或机构" />
               </Field>
             </div>
@@ -276,7 +277,7 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
             <div className="metrics-box">
               <label className="switch-row">
                 <input type="checkbox" checked={state.metricsMode === "enabled"} onChange={(event) => update("metricsMode", event.target.checked ? "enabled" : "disabled")} />
-                <span>启用期刊指标筛选</span>
+                <span>按期刊指标筛选（专业）</span>
               </label>
               {state.metricsMode === "enabled" ? (
                 <div className="grid-3">
@@ -297,9 +298,9 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
             </div>
 
             <ChipGroup
-              legend="关注维度"
+              legend="重点看哪些方面"
               name="dimensions"
-              hint="只影响术语扩展，不构成过滤条件。"
+              hint="只帮你扩展关键词，不会拿来排除资料。"
               options={DIMENSION_OPTIONS.map((item) => ({ value: item, label: item }))}
               multiple
               selected={state.dimensions}
@@ -308,12 +309,12 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
             />
 
             <fieldset className="field">
-              <legend className="field-label">全文偏好</legend>
+              <legend className="field-label">全文怎么拿</legend>
               <div className="radio-stack">
                 {[
                   { value: "unrestricted", label: "不限" },
-                  { value: "oa_preferred", label: "优先开放获取（不排除其他）" },
-                  { value: "oa_only_legal", label: "仅合法开放获取（只影响获取阶段）" }
+                  { value: "oa_preferred", label: "优先找免费全文（不排除其他）" },
+                  { value: "oa_only_legal", label: "只找合法免费全文（只影响之后下载）" }
                 ].map((option) => (
                   <label key={option.value} className="radio-line">
                     <input
@@ -330,21 +331,21 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
             </fieldset>
 
             <div className="grid-2">
-              <Field label="检索目的" htmlFor="purpose">
+              <Field label="你打算用来做什么" htmlFor="purpose">
                 <select id="purpose" value={state.purpose} onChange={(event) => update("purpose", event.target.value)}>
                   {PURPOSE_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
                 </select>
               </Field>
-              <Field label="备注" htmlFor="notes">
+              <Field label="备注（可选）" htmlFor="notes">
                 <input id="notes" value={state.notes} onChange={(event) => update("notes", event.target.value)} placeholder="可选，仅本机保存" />
               </Field>
             </div>
 
             <div className="grid-2">
-              <Field label="纳入条件" htmlFor="inclusion">
+              <Field label="一定要包含" htmlFor="inclusion">
                 <textarea id="inclusion" rows={2} value={state.inclusionText} onChange={(event) => update("inclusionText", event.target.value)} placeholder="一行一条，默认空" />
               </Field>
-              <Field label="排除条件" htmlFor="exclusion">
+              <Field label="一定不要" htmlFor="exclusion">
                 <textarea id="exclusion" rows={2} value={state.exclusionText} onChange={(event) => update("exclusionText", event.target.value)} placeholder="一行一条，默认空" />
               </Field>
             </div>
@@ -354,9 +355,9 @@ export function NewPlan({ templates, onCreated }: NewPlanProps) {
         {error ? <div className="form-error page-error" role="alert">{error}</div> : null}
 
         <div className="submit-bar">
-          <span>只生成预览，不检索、不下载。</span>
+          <span>只生成方案，不会真的下载。</span>
           <button type="submit" className="btn btn-primary btn-lg" disabled={submitting} data-testid="submit-plan">
-            {submitting ? "正在解析…" : "生成检索计划"}
+            {submitting ? "正在整理…" : "生成查找方案"}
           </button>
         </div>
       </div>

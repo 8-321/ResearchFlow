@@ -88,7 +88,7 @@ export function PlanPreview({ planId, onBack }: PlanPreviewProps) {
       setPlan(refreshed);
       setRun(created);
       setDialogOpen(false);
-      setNotice("已确认，任务已创建。");
+      setNotice("已确认，开始查找。");
     } catch (requestError) {
       setError(requestError instanceof ApiError ? requestError.message : "确认失败");
       const refreshed = await api.getPlan(plan.plan_id).catch(() => null);
@@ -107,9 +107,9 @@ export function PlanPreview({ planId, onBack }: PlanPreviewProps) {
       const refreshed = await api.getPlan(plan.plan_id);
       setPlan(refreshed);
       setRun(created);
-      setNotice("任务已创建。");
+      setNotice("查找已开始。");
     } catch (requestError) {
-      setError(requestError instanceof ApiError ? requestError.message : "创建任务失败");
+      setError(requestError instanceof ApiError ? requestError.message : "开始查找失败");
     } finally {
       setBusy(false);
     }
@@ -126,7 +126,7 @@ export function PlanPreview({ planId, onBack }: PlanPreviewProps) {
   }
 
   if (loading) {
-    return <div className="preview-loading"><div className="spinner" aria-hidden="true" /><p>正在读取检索计划…</p></div>;
+    return <div className="preview-loading"><div className="spinner" aria-hidden="true" /><p>正在整理方案…</p></div>;
   }
   if (loadError || !plan) {
     return (
@@ -197,8 +197,8 @@ interface PreviewViewProps {
 
 function statusNote(plan: Plan, run: Run | null): string {
   if (plan.status === "preview_ready") return "尚未确认。";
-  if (plan.status === "confirmed") return run ? "已确认；任务已排队。" : "已确认，可创建任务。";
-  if (plan.status === "running") return "任务已创建；Phase 1 外部请求 0 次。";
+  if (plan.status === "confirmed") return run ? "已确认，已经排上队。" : "已确认，可以开始查找。";
+  if (plan.status === "running") return "查找已开始；测试版不会联网，外部请求 0 次。";
   if (plan.status === "cancelled") return "已取消，编辑后可恢复。";
   if (plan.status === "completed") return "已完成。";
   if (plan.status === "failed") return "执行失败，请检查后重试。";
@@ -224,6 +224,7 @@ export function PreviewView({
   const [question, setQuestion] = useState(plan.research_question);
   const [editingQuestion, setEditingQuestion] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
+  const [showTermTools, setShowTermTools] = useState(false);
 
   useEffect(() => { setQuestion(plan.research_question); }, [plan.research_question]);
 
@@ -253,19 +254,21 @@ export function PreviewView({
         key: "filter-" + item.filter_id,
         kind: "条件",
         title: item.label,
-        detail: item.rationale,
+        detail: "系统觉得可能有用，但默认不开；你点了才会生效。",
         enable: () => onMutate(() => api.updateFilter(plan.plan_id, item.filter_id, { enabled: true }), "建议条件已启用，需要重新确认。")
       })),
     ...plan.terms
       .filter((item) => item.origin === "system_suggestion" && !item.enabled)
       .map((item) => ({
         key: "term-" + item.term_id,
-        kind: "术语",
+        kind: "关键词",
         title: item.term,
-        detail: item.evidence,
-        enable: () => onMutate(() => api.updateTerm(plan.plan_id, item.term_id, { enabled: true }), "建议术语已启用，需要重新确认。")
+        detail: "",
+        enable: () => onMutate(() => api.updateTerm(plan.plan_id, item.term_id, { enabled: true }), "关键词已加上，需要重新确认。")
       }))
   ];
+
+  const hasTermSuggestions = suggestions.some((item) => item.kind === "关键词");
 
   function saveQuestion() {
     const next = question.trim();
@@ -281,19 +284,23 @@ export function PreviewView({
     <div className={"preview plan-status-" + plan.status}>
       <div className="preview-main">
         <header className="preview-head">
-          <button type="button" className="link-button back-link" onClick={onBack}>← 新建</button>
-          <span className="eyebrow">02 / Plan preview · 检索计划</span>
+          <button type="button" className="link-button back-link" onClick={onBack}>← 返回修改</button>
+          <span className="eyebrow">02 / 查找方案</span>
           <div className="preview-title-row">
             <div>
-              <h1>{plan.topic || "未命名检索计划"}</h1>
+              <h1>{plan.topic || "还没起名字"}</h1>
               <p className="preview-sub">{plan.research_question}</p>
+              <p className="plain-summary">
+                一句话：去 {enabledProviders.length} 个学术库，找 {dateText} 的 {typeText}，语言 {languageText}；
+                {exclusionText === "无" ? "不额外排除任何内容。" : "排除：" + exclusionText + "。"}
+              </p>
               <button type="button" className="link-button question-toggle" onClick={() => setEditingQuestion((value) => !value)}>
-                {editingQuestion ? "收起" : "改研究问题"}
+                {editingQuestion ? "收起" : "改一下这句话"}
               </button>
             </div>
             <div className="preview-badges">
               <StatusPill status={plan.status} />
-              <span className="revision-chip">rev {plan.plan_revision}</span>
+              <span className="revision-chip">第 {plan.plan_revision} 版</span>
             </div>
           </div>
 
@@ -314,13 +321,13 @@ export function PreviewView({
           ) : null}
 
           <dl className="summary-strip">
-            <div><dt>来源</dt><dd>{enabledProviders.map((item) => item.provider_name).join("、") || "无"}</dd></div>
-            <div><dt>时间</dt><dd>{dateText}</dd></div>
-            <div><dt>类型</dt><dd>{typeText}</dd></div>
+            <div><dt>从哪里找</dt><dd>{enabledProviders.length ? enabledProviders.length + " 个学术库" : "还没选"}</dd></div>
+            <div><dt>什么时候</dt><dd>{dateText}</dd></div>
+            <div><dt>要什么</dt><dd>{typeText}</dd></div>
             <div><dt>语言</dt><dd>{languageText}</dd></div>
-            <div><dt>排除</dt><dd>{exclusionText}</dd></div>
+            <div><dt>不要什么</dt><dd>{exclusionText}</dd></div>
           </dl>
-          <p className="preview-output">执行后输出：数量未知 · Phase 1 不执行连接器</p>
+          <p className="preview-output">会找到多少篇：现在不知道 · 测试版只生成方案，不联网</p>
         </header>
 
         {notice ? (
@@ -333,7 +340,7 @@ export function PreviewView({
         {invalidatedFrom !== null ? (
           <div className="banner banner-warn" role="alert" data-testid="invalidated-banner">
             <strong>条件已修改，原确认已失效。</strong>
-            <span>请核对 revision {plan.plan_revision} 后重新确认。</span>
+            <span>请核对第 {plan.plan_revision} 版后重新确认。</span>
           </div>
         ) : null}
 
@@ -348,22 +355,25 @@ export function PreviewView({
 
         <section className="card suggested-card">
           <div className="card-head">
-            <h2>建议但未启用</h2>
-            <span>{suggestions.length} 项 · 系统建议，需用户选择</span>
+            <h2>可以再加，但还没启用</h2>
+            <span>{suggestions.length} 条 · 你点了才会生效</span>
           </div>
           {suggestions.length > 0 ? (
-            <div className="suggested-list">
+            <>
+              {hasTermSuggestions ? <p className="suggested-lead">带英文的是系统猜的近义词，点“启用”才会加入搜索。</p> : null}
+              <div className="suggested-list">
               {suggestions.map((item) => (
                 <div className="suggested-row" key={item.key}>
                   <span className="suggested-kind">{item.kind}</span>
                   <div className="suggested-main">
                     <strong>{item.title}</strong>
-                    <p>{item.detail}</p>
+                    {item.detail ? <p>{item.detail}</p> : null}
                   </div>
                   <button type="button" className="btn btn-secondary" disabled={busy} onClick={item.enable}>启用</button>
                 </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            </>
           ) : (
             <p className="suggested-empty">无待确认建议。</p>
           )}
@@ -371,9 +381,15 @@ export function PreviewView({
 
         <section className="card">
           <div className="card-head">
-            <h2>术语</h2>
-            <span>{enabledTerms} / {plan.terms.length} 启用</span>
+            <h2>关键词</h2>
+            <div className="card-head-actions">
+              <span>{enabledTerms} / {plan.terms.length} 个已用</span>
+              <button type="button" className="link-button" onClick={() => setShowTermTools((value) => !value)}>
+                {showTermTools ? "收起高级" : "高级：编辑关键词"}
+              </button>
+            </div>
           </div>
+          <p className="card-lead">这些词会拿去搜索。不想要的，取消勾选就行。</p>
           <div className="term-groups">
             {groups.map(([group, terms]) => (
               <div className="term-group" key={group}>
@@ -383,35 +399,37 @@ export function PreviewView({
                 </div>
                 <ul className="term-list">
                   {terms.map((term) => (
-                    <TermRow key={term.term_id} planId={plan.plan_id} term={term} busy={busy} onMutate={onMutate} />
+                    <TermRow key={term.term_id} planId={plan.plan_id} term={term} busy={busy} onMutate={onMutate} showTools={showTermTools} />
                   ))}
                 </ul>
               </div>
             ))}
-            {groups.length === 0 ? <p className="empty">尚未生成术语。</p> : null}
+            {groups.length === 0 ? <p className="empty">还没生成关键词。</p> : null}
           </div>
-          {addOpen ? (
-            <AddTermForm planId={plan.plan_id} busy={busy} onMutate={onMutate} onClose={() => setAddOpen(false)} />
-          ) : (
-            <button type="button" className="link-button add-term-toggle" onClick={() => setAddOpen(true)}>+ 添加术语</button>
-          )}
+          {showTermTools ? (
+            addOpen ? (
+              <AddTermForm planId={plan.plan_id} busy={busy} onMutate={onMutate} onClose={() => setAddOpen(false)} />
+            ) : (
+              <button type="button" className="link-button add-term-toggle" onClick={() => setAddOpen(true)}>+ 添加关键词</button>
+            )
+          ) : null}
         </section>
 
         <details className="card">
           <summary className="card-summary">
-            <h2>限制条件</h2>
-            <span>{enabledFilters} 项生效 · {plan.assumptions.length} 项默认</span>
+            <h2>筛选条件</h2>
+            <span>{enabledFilters} 条生效 · {plan.assumptions.length} 条默认</span>
           </summary>
           <div className="card-body">
             <div className="filter-list">
               {plan.filters.map((filter) => (
                 <FilterRow key={filter.filter_id} planId={plan.plan_id} filter={filter} busy={busy} onMutate={onMutate} />
               ))}
-              {plan.filters.length === 0 ? <p className="empty">没有任何限制条件：时间、类型、语言、期刊均为不限。</p> : null}
+              {plan.filters.length === 0 ? <p className="empty">没有任何筛选条件：时间、类型、语言、期刊都不限。</p> : null}
             </div>
-            <h3 className="sub-head">未填写字段的默认处理</h3>
+            <h3 className="sub-head">没填的地方，我会怎么处理</h3>
             <table className="assumption-table">
-              <thead><tr><th>字段</th><th>处理</th><th>来源</th><th>理由</th></tr></thead>
+              <thead><tr><th>项目</th><th>怎么处理</th><th>谁定的</th><th>为什么</th></tr></thead>
               <tbody>
                 {plan.assumptions.map((assumption) => (
                   <tr key={assumption.assumption_id}>
@@ -423,14 +441,14 @@ export function PreviewView({
                 ))}
               </tbody>
             </table>
-            <p className="foot-note">修改限制条件后，原确认自动失效。</p>
+            <p className="foot-note">改了筛选条件，就要重新确认一次。</p>
           </div>
         </details>
 
         <details className="card">
           <summary className="card-summary">
-            <h2>检索式与来源</h2>
-            <span>{plan.query_previews.length} 条 · {enabledProviders.length} 个来源 · {plan.coverage_gaps.length} 条缺口</span>
+            <h2>搜索命令与来源（专业）</h2>
+            <span>给专业人员看 · 一般不用改</span>
           </summary>
           <div className="card-body">
             <div className="query-list">
@@ -440,28 +458,28 @@ export function PreviewView({
                   <QueryCard key={preview.provider} planId={plan.plan_id} preview={preview} provider={provider} busy={busy} onMutate={onMutate} />
                 );
               })}
-              {plan.query_previews.length === 0 ? <p className="empty">没有启用任何来源。</p> : null}
+              {plan.query_previews.length === 0 ? <p className="empty">没有选任何来源。</p> : null}
             </div>
-            <h3 className="sub-head">来源能力</h3>
+            <h3 className="sub-head">这些来源能查什么</h3>
             <div className="provider-list">
               {plan.providers.map((provider) => (
                 <ProviderRow key={provider.provider_row_id} planId={plan.plan_id} provider={provider} busy={busy} onMutate={onMutate} />
               ))}
             </div>
-            <h3 className="sub-head">覆盖缺口</h3>
+            <h3 className="sub-head">可能漏掉什么</h3>
             <ul className="plain-list">{plan.coverage_gaps.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
         </details>
 
         <details className="card">
           <summary className="card-summary">
-            <h2>纳入 / 排除 / 排序</h2>
+            <h2>哪些要、哪些不要</h2>
             <span>{plan.exclusion_criteria.length ? "有排除条件" : "排除为空"}</span>
           </summary>
           <div className="card-body">
             <div className="three-col">
               <div className="mini-card">
-                <h3>纳入</h3>
+                <h3>保留</h3>
                 {plan.inclusion_criteria.length ? <ul>{plan.inclusion_criteria.map((item) => <li key={item}>{item}</li>)}</ul> : <p className="empty">未指定</p>}
               </div>
               <div className="mini-card">
@@ -480,8 +498,8 @@ export function PreviewView({
 
         <details className="card">
           <summary className="card-summary">
-            <h2>授权范围</h2>
-            <span>确认 ≠ 下载 / 上传 / 写 Zotero</span>
+            <h2>确认后能做什么、不能做什么</h2>
+            <span>重要，但不用改</span>
           </summary>
           <div className="card-body">
             <AuthorizationBox plan={plan} />
@@ -501,36 +519,36 @@ export function PreviewView({
                 <div><dt>状态</dt><dd>{run.status === "queued" ? "已排队" : run.status}</dd></div>
                 <div><dt>外部请求</dt><dd>{run.connector_calls}</dd></div>
               </dl>
-              <p>Phase 1 不执行连接器。</p>
+              <p>测试版不会联网。</p>
             </div>
           ) : null}
 
           <div className="rail-actions">
             {canConfirm ? (
               <button type="button" className="btn btn-primary" disabled={busy || enabledProviders.length === 0} onClick={onOpenDialog} data-testid="open-confirm">
-                确认并开始检索
+                确认，开始查找
               </button>
             ) : null}
             {plan.status === "confirmed" && !run ? (
-              <button type="button" className="btn btn-primary" disabled={busy} onClick={onStartRun}>创建检索任务</button>
+              <button type="button" className="btn btn-primary" disabled={busy} onClick={onStartRun}>开始查找</button>
             ) : null}
             <div className="rail-links">
-              <button type="button" className="link-button" onClick={onEdit}>编辑条件</button>
-              <button type="button" className="link-button" onClick={onSaveTemplate}>存模板</button>
+              <button type="button" className="link-button" onClick={onEdit}>改条件</button>
+              <button type="button" className="link-button" onClick={onSaveTemplate}>保存方案</button>
               <button type="button" className="link-button danger" onClick={onCancel} disabled={busy || plan.status === "cancelled" || plan.status === "completed"}>取消</button>
             </div>
           </div>
-          <p className="rail-warning">确认 ≠ 下载全文 / 写 Zotero / 覆盖文件。</p>
+          <p className="rail-warning">确认只代表“可以查”，不代表可以下载或改你的文件。</p>
         </div>
       </aside>
 
       {canConfirm ? (
         <div className="mobile-confirm-bar">
           <div>
-            <strong>rev {plan.plan_revision} · {enabledProviders.length} 个来源</strong>
-            <span>未确认不得创建任务</span>
+            <strong>第 {plan.plan_revision} 版 · {enabledProviders.length} 个学术库</strong>
+            <span>确认后才会开始</span>
           </div>
-          <button type="button" className="btn btn-primary" onClick={onOpenDialog} disabled={busy || enabledProviders.length === 0}>确认计划</button>
+          <button type="button" className="btn btn-primary" onClick={onOpenDialog} disabled={busy || enabledProviders.length === 0}>确认</button>
         </div>
       ) : null}
     </div>
@@ -568,7 +586,7 @@ function FilterRow({
         <p>{filter.rationale}</p>
       </div>
       <div className="filter-actions">
-        <span className={"filter-state " + (filter.enabled ? "on" : "")}>{filter.enabled ? "生效" : "关闭"}</span>
+        <span className={"filter-state " + (filter.enabled ? "on" : "")}>{filter.enabled ? "已启用" : "已关闭"}</span>
         {filter.enabled ? (
           <button
             type="button"
@@ -586,12 +604,14 @@ function TermRow({
   planId,
   term,
   busy,
-  onMutate
+  onMutate,
+  showTools
 }: {
   planId: string;
   term: Term;
   busy: boolean;
   onMutate: (action: () => Promise<Plan>, success?: string) => void;
+  showTools: boolean;
 }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(term.term);
@@ -599,11 +619,11 @@ function TermRow({
 
   return (
     <li className={"term-item" + (term.enabled ? "" : " is-off")}>
-      {editing ? (
+      {showTools && editing ? (
         <div className="term-edit">
-          <input className="term-input" value={draft} onChange={(event) => setDraft(event.target.value)} aria-label="编辑术语" />
+          <input className="term-input" value={draft} onChange={(event) => setDraft(event.target.value)} aria-label="编辑关键词" />
           <button type="button" className="link-button" disabled={busy || !draft.trim()} onClick={() => {
-            onMutate(() => api.updateTerm(planId, term.term_id, { term: draft.trim() }), "术语已修改，需要重新确认。");
+            onMutate(() => api.updateTerm(planId, term.term_id, { term: draft.trim() }), "关键词已修改，需要重新确认。");
             setEditing(false);
           }}>保存</button>
           <button type="button" className="link-button" onClick={() => { setDraft(term.term); setEditing(false); }}>取消</button>
@@ -615,23 +635,29 @@ function TermRow({
               type="checkbox"
               checked={term.enabled}
               disabled={busy}
-              onChange={(event) => onMutate(() => api.updateTerm(planId, term.term_id, { enabled: event.target.checked }), "术语状态已更新，需要重新确认。")}
+              onChange={(event) => onMutate(() => api.updateTerm(planId, term.term_id, { enabled: event.target.checked }), "关键词已更新，需要重新确认。")}
             />
             <span className="term-text">{term.term}</span>
           </label>
-          <span className={"lang-tag lang-" + term.language}>{term.language === "zh" ? "中" : term.language === "en" ? "EN" : "其他"}</span>
-          <span className={"prov " + term.origin} title={ORIGIN_LABELS[term.origin] ?? term.origin}>{ORIGIN_SHORT[term.origin] ?? term.origin}</span>
-          <button type="button" className="term-action" title="编辑术语" onClick={() => setEditing(true)}>改</button>
+          {showTools ? (
+            <>
+              <span className={"lang-tag lang-" + term.language}>{term.language === "zh" ? "中" : term.language === "en" ? "EN" : "其他"}</span>
+              <span className={"prov " + term.origin} title={ORIGIN_LABELS[term.origin] ?? term.origin}>{ORIGIN_SHORT[term.origin] ?? term.origin}</span>
+              <button type="button" className="term-action" title="编辑术语" onClick={() => setEditing(true)}>改</button>
+            </>
+          ) : null}
         </>
       )}
-      {confirmRemove ? (
-        <button type="button" className="term-action danger" disabled={busy} onClick={() => {
-          onMutate(() => api.removeTerm(planId, term.term_id), "术语已移除，需要重新确认。");
-          setConfirmRemove(false);
-        }}>确认移除</button>
-      ) : (
-        <button type="button" className="term-action" title="移除术语" onClick={() => setConfirmRemove(true)}>×</button>
-      )}
+      {showTools ? (
+        confirmRemove ? (
+          <button type="button" className="term-action danger" disabled={busy} onClick={() => {
+            onMutate(() => api.removeTerm(planId, term.term_id), "关键词已移除，需要重新确认。");
+            setConfirmRemove(false);
+          }}>确认移除</button>
+        ) : (
+          <button type="button" className="term-action" title="移除术语" onClick={() => setConfirmRemove(true)}>×</button>
+        )
+      ) : null}
     </li>
   );
 }
@@ -661,7 +687,7 @@ function AddTermForm({
         <option value="other">其他</option>
       </select>
       <button type="button" className="btn btn-secondary" disabled={busy || !group.trim() || !term.trim()} onClick={() => {
-        onMutate(() => api.addTerm(planId, { concept_group: group.trim(), term: term.trim(), language, origin: "user_specified" }), "术语已添加，需要重新确认。");
+        onMutate(() => api.addTerm(planId, { concept_group: group.trim(), term: term.trim(), language, origin: "user_specified" }), "关键词已添加，需要重新确认。");
         onClose();
       }}>添加</button>
       <button type="button" className="link-button" onClick={onClose}>取消</button>
@@ -689,7 +715,7 @@ function QueryCard({
         <div>
           <h3>{preview.provider}</h3>
           <span className="tag tag-muted">未执行</span>
-          {preview.applicable ? null : <span className="tag tag-warn">不生成主题检索式</span>}
+          {preview.applicable ? null : <span className="tag tag-warn">这个库不支持主题搜索</span>}
         </div>
         {provider ? (
           <label className="mini-toggle">
@@ -697,15 +723,15 @@ function QueryCard({
               type="checkbox"
               checked={enabled}
               disabled={busy}
-              onChange={(event) => onMutate(() => api.updateProvider(planId, provider.provider_row_id, event.target.checked), "来源开关已更新，需要重新确认。")}
+              onChange={(event) => onMutate(() => api.updateProvider(planId, provider.provider_row_id, event.target.checked), "来源已更新，需要重新确认。")}
             />
-            启用
+            用这个库
           </label>
         ) : null}
       </header>
       <pre className="query-code"><code>{preview.query}</code></pre>
       <details className="mini-details">
-        <summary>语法与限制</summary>
+        <summary>这条命令怎么来的</summary>
         <p className="query-syntax">{preview.field_syntax_note}</p>
         {preview.limitations.length ? <ul className="query-limits">{preview.limitations.map((item) => <li key={item}>{item}</li>)}</ul> : null}
       </details>
@@ -732,14 +758,14 @@ function ProviderRow({
             type="checkbox"
             checked={provider.enabled}
             disabled={busy}
-            onChange={(event) => onMutate(() => api.updateProvider(planId, provider.provider_row_id, event.target.checked), "来源开关已更新，需要重新确认。")}
+            onChange={(event) => onMutate(() => api.updateProvider(planId, provider.provider_row_id, event.target.checked), "来源已更新，需要重新确认。")}
           />
           <span>{provider.provider_name}</span>
         </label>
         <span className={"filter-state " + (provider.enabled ? "on" : "")}>{provider.enabled ? "启用" : "关闭"}</span>
       </div>
       <p>{provider.capability_note}</p>
-      <p className="muted">局限：{provider.limitation_note}</p>
+      <p className="muted">可能漏掉：{provider.limitation_note}</p>
     </div>
   );
 }
@@ -748,9 +774,8 @@ export function AuthorizationBox({ plan }: { plan: Plan }) {
   return (
     <div className="authorization-box static">
       <p className="auth-summary">确认检索不等于授权下载全文、上传 PDF、写入 Zotero 或覆盖文件。</p>
-      <ul className="auth-grant">{plan.authorization.grants.map((item) => <li key={item}>允许：{item}</li>)}</ul>
-      <ul className="auth-deny">{plan.authorization.does_not_grant.map((item) => <li key={item}>不授权：{item}</li>)}</ul>
-      <p className="auth-note">{plan.authorization.scope_note}</p>
+      <ul className="auth-grant">{plan.authorization.grants.map((item) => <li key={item}>可以做：{item}</li>)}</ul>
+      <ul className="auth-deny">{plan.authorization.does_not_grant.map((item) => <li key={item}>不能做：{item}</li>)}</ul>
       <p className="auth-phase">{plan.authorization.phase1_note}</p>
     </div>
   );

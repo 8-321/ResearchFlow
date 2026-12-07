@@ -13,6 +13,14 @@ function languageLabel(values: string[]): string {
   return values.map((value) => LANGUAGE_OPTIONS.find((option) => option.value === value)?.label ?? value).join("、");
 }
 
+function providerLabel(values: string[]): string {
+  if (values.length === 0) return "未选择";
+  const defaults = values.length === 2 && values.includes("OpenAlex") && values.includes("Crossref");
+  if (defaults) return "自动选择（推荐）";
+  if (values.length >= 2) return "已选 " + values.length + " 个学术库";
+  return values[0] + "（学术库）";
+}
+
 function otherLimits(state: FormState): string {
   const items: string[] = [];
   if (state.venue.trim()) items.push(state.venue.trim());
@@ -32,18 +40,18 @@ export function LiveSummary({ state, naturalText }: { state: FormState; naturalT
   return (
     <aside className="live-summary" aria-label="当前条件摘要">
       <div className="summary-head">
-        <span className="eyebrow">System reading</span>
-        <h2>系统理解为</h2>
+        <span className="eyebrow">系统理解为 / System reading</span>
+        <h2>我理解你要找</h2>
         <p className="summary-topic">{state.topic.trim() || "待填写研究主题"}</p>
       </div>
 
       <dl className="summary-list">
         <div>
-          <dt>类型</dt>
+          <dt>要找什么</dt>
           <dd className={state.literatureTypes.length ? "" : "is-unrestricted"}>{typeLabel(state.literatureTypes)}</dd>
         </div>
         <div>
-          <dt>时间</dt>
+          <dt>什么时候</dt>
           <dd className={state.dateMode === "unrestricted" ? "is-unrestricted" : ""}>{datePreview(state)}</dd>
         </div>
         <div>
@@ -51,21 +59,24 @@ export function LiveSummary({ state, naturalText }: { state: FormState; naturalT
           <dd className={state.languages.length ? "" : "is-unrestricted"}>{languageLabel(state.languages)}</dd>
         </div>
         <div>
-          <dt>来源</dt>
-          <dd>{state.providers.length ? state.providers.join("、") : "未选择"}</dd>
+          <dt>从哪里找</dt>
+          <dd>{providerLabel(state.providers)}</dd>
         </div>
         <div>
-          <dt>其他限制</dt>
+          <dt>额外要求</dt>
           <dd className={otherLimits(state) === "不限" ? "is-unrestricted" : ""}>{otherLimits(state)}</dd>
         </div>
       </dl>
 
-      <p className="summary-note"><strong>未填写 = 不限，不构成排除。</strong></p>
+      <p className="summary-note">
+        <strong>没填 = 不限，不会偷偷排除。</strong>
+        <span className="summary-note-sub">未填写 = 不限，不构成排除。</span>
+      </p>
 
       {hints.length > 0 ? (
         <div className="summary-hint" data-testid="natural-hints">
-          <strong>检测到：{hints.join("、")}</strong>
-          <span>解析时会识别；需要精确控制请用左侧条件。</span>
+          <strong>我听到你说：{hints.join("、")}</strong>
+          <span>会参考你的原话；最后仍以你点选的为准。</span>
         </div>
       ) : null}
     </aside>

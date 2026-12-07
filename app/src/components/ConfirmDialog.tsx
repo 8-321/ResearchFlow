@@ -44,22 +44,22 @@ export function ConfirmDialog({ plan, busy, error, onClose, onConfirm }: Confirm
         data-testid="confirm-dialog"
       >
         <header className="dialog-head">
-          <h2 id="confirm-title">确认检索计划</h2>
-          <p className="dialog-sub">确认后只执行元数据检索，不下载、不写入。</p>
+          <h2 id="confirm-title">确认开始查找</h2>
+          <p className="dialog-sub">只查论文的基本信息，不下载、不写入。</p>
         </header>
 
         <div className="dialog-scroll">
           <div className="confirm-grid">
-            <div><span className="confirm-label">来源</span><strong data-testid="confirm-providers">{enabledProviders.length ? enabledProviders.join("、") : "未选择"}</strong></div>
-            <div><span className="confirm-label">时间</span><strong>{date.display ?? "不限"}</strong></div>
-            <div><span className="confirm-label">类型</span><strong>{labels(types, LITERATURE_OPTIONS) || "全部类型"}</strong></div>
+            <div><span className="confirm-label">从哪找</span><strong data-testid="confirm-providers">{enabledProviders.length ? enabledProviders.length + " 个学术库" : "未选择"}</strong></div>
+            <div><span className="confirm-label">什么时候</span><strong>{date.display ?? "不限"}</strong></div>
+            <div><span className="confirm-label">要什么</span><strong>{labels(types, LITERATURE_OPTIONS) || "全部类型"}</strong></div>
             <div><span className="confirm-label">语言</span><strong>{labels(languages, LANGUAGE_OPTIONS) || "不限"}</strong></div>
-            <div><span className="confirm-label">排除</span><strong>{plan.exclusion_criteria.length ? plan.exclusion_criteria.join("、") : "无"}</strong></div>
-            <div><span className="confirm-label">版本</span><strong>rev {plan.plan_revision}</strong></div>
+            <div><span className="confirm-label">不要什么</span><strong>{plan.exclusion_criteria.length ? plan.exclusion_criteria.join("、") : "无"}</strong></div>
+            <div><span className="confirm-label">第几版</span><strong>第 {plan.plan_revision} 版</strong></div>
           </div>
 
           <details className="dialog-details">
-            <summary>查看 {plan.query_previews.length} 条查询式</summary>
+            <summary>查看 {plan.query_previews.length} 条搜索命令</summary>
             <ul className="confirm-queries">
               {plan.query_previews.map((preview) => (
                 <li key={preview.provider}>
@@ -71,8 +71,7 @@ export function ConfirmDialog({ plan, busy, error, onClose, onConfirm }: Confirm
           </details>
 
           <details className="dialog-details">
-            <summary>查看授权范围</summary>
-            <p className="auth-summary">{plan.authorization.scope_note}</p>
+            <summary>查看确认后能做什么</summary>
             <ul className="auth-grant">{plan.authorization.grants.map((item) => <li key={item}>允许：{item}</li>)}</ul>
             <ul className="auth-deny">{plan.authorization.does_not_grant.map((item) => <li key={item}>不授权：{item}</li>)}</ul>
             <p className="auth-phase">{plan.authorization.phase1_note}</p>
@@ -87,7 +86,7 @@ export function ConfirmDialog({ plan, busy, error, onClose, onConfirm }: Confirm
               disabled={busy}
             />
             <span>
-              我已核对来源、查询式与限制条件，并知悉：<strong>确认检索不等于授权下载全文、上传 PDF、写入 Zotero 或覆盖本地文件。</strong>
+              我已核对来源、搜索词和限制条件，并知悉：<strong>确认检索不等于授权下载全文、上传 PDF、写入 Zotero 或覆盖本地文件。</strong>
             </span>
           </label>
 
@@ -95,7 +94,7 @@ export function ConfirmDialog({ plan, busy, error, onClose, onConfirm }: Confirm
         </div>
 
         <footer className="dialog-foot">
-          <button type="button" className="btn btn-ghost" onClick={onClose} disabled={busy}>返回修改</button>
+          <button type="button" className="btn btn-ghost" onClick={onClose} disabled={busy}>返回改一下</button>
           <button
             type="button"
             className="btn btn-primary"
@@ -103,7 +102,7 @@ export function ConfirmDialog({ plan, busy, error, onClose, onConfirm }: Confirm
             onClick={onConfirm}
             data-testid="confirm-run-button"
           >
-            {busy ? "正在确认…" : "确认并开始检索"}
+            {busy ? "正在确认…" : "确认，开始查找"}
           </button>
         </footer>
       </div>

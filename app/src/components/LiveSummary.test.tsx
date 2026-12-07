@@ -15,6 +15,6 @@ describe("LiveSummary", () => {
   it("surfaces natural-language hints without silently applying them", () => {
     render(<LiveSummary state={initialFormState()} naturalText="找近五年的英文综述" />);
     expect(screen.getByTestId("natural-hints")).toHaveTextContent("时间范围");
-    expect(screen.getByTestId("natural-hints")).toHaveTextContent("解析时会识别");
+    expect(screen.getByTestId("natural-hints")).toHaveTextContent("会参考你的原话");
   });
 });

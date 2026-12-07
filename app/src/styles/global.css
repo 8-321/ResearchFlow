@@ -292,6 +292,7 @@ fieldset.field > legend.field-label { padding: 0; }
 .summary-list dd.is-unrestricted { color: var(--muted); }
 .summary-note { margin-top: 16px; padding: 0 0 0 11px; border-left: 2px solid var(--accent); border-radius: 0; background: transparent; }
 .summary-note strong { font-size: 11px; color: var(--ink-soft); font-weight: 500; }
+.summary-note-sub { display: block; margin-top: 3px; font-size: 9px; color: var(--muted); }
 .summary-hint { margin-top: 14px; padding: 12px 0 0; border-top: 1px solid var(--line); border-left: 0; background: transparent; display: flex; flex-direction: column; gap: 4px; }
 .summary-hint strong { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.03em; color: var(--warn); font-weight: 500; }
 .summary-hint span { font-size: 10px; color: var(--muted); }
@@ -306,6 +307,7 @@ fieldset.field > legend.field-label { padding: 0; }
 .preview-title-row { display: flex; justify-content: space-between; gap: 24px; align-items: flex-start; }
 .preview-title-row h1 { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.06; font-weight: 700; letter-spacing: -0.035em; }
 .preview-sub { margin-top: 10px; color: var(--muted); font-size: 12.5px; max-width: 68ch; line-height: 1.65; }
+.plain-summary { margin-top: 12px; padding-left: 12px; border-left: 2px solid var(--accent); font-size: 13px; line-height: 1.65; color: var(--ink-soft); max-width: 68ch; }
 .question-toggle { margin-top: 8px; }
 .preview-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 7px; flex: none; }
 .revision-chip { font-family: var(--mono); font-size: 9px; letter-spacing: 0.05em; padding: 3px 7px; border-radius: 2px; background: transparent; border: 1px solid var(--line); color: var(--muted); }
@@ -364,6 +366,9 @@ details.card { padding: 0; gap: 0; }
   color: var(--accent); font-weight: 400; margin-right: 10px;
 }
 .card-head > span, .card-summary > span { font-family: var(--mono); font-size: 9px; letter-spacing: 0.04em; color: var(--muted); }
+.card-head-actions { display: flex; align-items: baseline; gap: 12px; margin-left: auto; }
+.card-head-actions > span { font-family: var(--mono); font-size: 9px; letter-spacing: 0.04em; color: var(--muted); }
+.card-lead { font-size: 11px; color: var(--muted); margin-top: -6px; }
 .card-summary { display: flex; justify-content: flex-start; align-items: baseline; gap: 12px; padding: 20px 0; list-style: none; }
 .card-summary > span { margin-left: auto; }
 .card-summary::after { content: "+"; font-family: var(--mono); font-size: 15px; color: var(--muted); font-weight: 400; margin-left: 14px; }
@@ -482,6 +487,7 @@ details[open] > .card-summary::after { content: "−"; }
 .suggested-main strong { display: block; font-size: 12px; font-weight: 600; }
 .suggested-main p { font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.55; }
 .suggested-kind { font-family: var(--mono); font-size: 8.5px; letter-spacing: 0.06em; color: var(--warn); text-transform: uppercase; flex: none; }
+.suggested-lead { font-size: 11px; color: var(--muted); padding: 2px 0 0; }
 .suggested-empty { font-size: 11px; color: var(--muted); padding: 2px 0 8px; }
 
 /* ---------- rail ---------- */

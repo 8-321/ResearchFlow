@@ -41,8 +41,8 @@ describe("PlanPreview", () => {
 
   it("separates suggested conditions and offers per-item defaults", () => {
     renderPreview();
-    expect(screen.getByText("建议但未启用")).toBeInTheDocument();
-    expect(screen.getByText(/系统建议，需用户选择/)).toBeInTheDocument();
+    expect(screen.getByText("可以再加，但还没启用")).toBeInTheDocument();
+    expect(screen.getByText(/你点了才会生效/)).toBeInTheDocument();
     expect(screen.getByText("恢复默认")).toBeInTheDocument();
   });
 

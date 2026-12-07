@@ -49,13 +49,13 @@ export default function App() {
           <span className="brand-sub">Preview</span>
         </div>
         <nav className="topbar-nav" aria-label="主导航">
-          <button type="button" className={route.name === "new" ? "nav-link is-active" : "nav-link"} onClick={goNew}>新建检索</button>
+          <button type="button" className={route.name === "new" ? "nav-link is-active" : "nav-link"} onClick={goNew}>开始查找</button>
         </nav>
         <div className="topbar-meta">
-          <span className="phase-badge">Phase 01</span>
-          <span className={"api-status " + (health ? "is-ok" : "is-down")} title={health ? "API 正常 · 连接器关闭" : "API 未连接"}>
+          <span className="phase-badge">测试版</span>
+          <span className={"api-status " + (health ? "is-ok" : "is-down")} title={health ? "服务正常 · 测试版不联网" : "服务未连接"}>
             <span className="api-dot" aria-hidden="true" />
-            {health ? "API 正常" : "API 未连接"}
+            {health ? "服务正常" : "服务未连接"}
           </span>
         </div>
       </header>
@@ -64,7 +64,7 @@ export default function App() {
 
       {templateError ? (
         <div className="banner banner-warn global-banner">
-          <span>模板接口未响应；后端需运行在 127.0.0.1:8788。</span>
+          <span>模板没加载出来；先确认本机服务已经启动。</span>
         </div>
       ) : null}
 
@@ -77,7 +77,7 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <span>ResearchFlow · 本地单用户 · Phase 1 不检索、不下载、不写 Zotero</span>
+        <span>ResearchFlow · 只在你电脑上运行 · 不下载、不碰你的文件</span>
       </footer>
     </div>
   );
